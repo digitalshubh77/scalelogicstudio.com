@@ -1,31 +1,36 @@
 "use client";
 
+import { useCallback, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 const accentStyles = {
   amber: {
-    border: "border-accent/25",
-    bg: "bg-gradient-to-br from-accent/12 via-white to-white",
-    icon: "bg-accent/15 text-accent-deep ring-accent/20",
-    dot: "bg-accent",
+    tint: "card-tint-amber",
+    glow: "card-premium-glow--amber",
+    bar: "bg-accent",
+    icon: "text-accent-deep bg-accent/10 ring-1 ring-accent/20",
+    glowColor: "rgba(245, 166, 35, 0.14)",
   },
   teal: {
-    border: "border-signal/25",
-    bg: "bg-gradient-to-br from-signal/10 via-white to-white",
-    icon: "bg-signal/15 text-signal ring-signal/20",
-    dot: "bg-signal",
+    tint: "card-tint-teal",
+    glow: "card-premium-glow--teal",
+    bar: "bg-signal",
+    icon: "text-signal-deep bg-signal/10 ring-1 ring-signal/20",
+    glowColor: "rgba(16, 185, 129, 0.12)",
   },
   coral: {
-    border: "border-[#FF6B4A]/25",
-    bg: "bg-gradient-to-br from-[#FF6B4A]/8 via-white to-white",
-    icon: "bg-[#FF6B4A]/12 text-[#E05535] ring-[#FF6B4A]/20",
-    dot: "bg-[#FF6B4A]",
+    tint: "card-tint-coral",
+    glow: "card-premium-glow--coral",
+    bar: "bg-coral",
+    icon: "text-coral bg-coral/10 ring-1 ring-coral/20",
+    glowColor: "rgba(248, 113, 113, 0.1)",
   },
   ink: {
-    border: "border-ink/15",
-    bg: "bg-gradient-to-br from-ink/[0.04] via-white to-white",
-    icon: "bg-ink/8 text-ink ring-ink/10",
-    dot: "bg-ink",
+    tint: "card-tint-ink",
+    glow: "card-premium-glow--ink",
+    bar: "bg-ink-2",
+    icon: "text-ink bg-ink/5 ring-1 ring-ink/10",
+    glowColor: "rgba(15, 23, 42, 0.06)",
   },
 } as const;
 
@@ -48,30 +53,60 @@ export function ColorCard({
 }) {
   const reduce = useReducedMotion();
   const styles = accentStyles[accent];
+  const [spot, setSpot] = useState({ x: 50, y: 50 });
+
+  const handleMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (reduce) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      setSpot({
+        x: ((e.clientX - rect.left) / rect.width) * 100,
+        y: ((e.clientY - rect.top) / rect.height) * 100,
+      });
+    },
+    [reduce],
+  );
 
   const inner = (
     <motion.div
-      className={`group relative h-full overflow-hidden rounded-3xl border p-5 shadow-[0_8px_32px_rgba(11,21,36,0.06)] sm:p-7 md:p-8 ${styles.border} ${styles.bg}`}
-      whileHover={reduce ? undefined : { y: -6, boxShadow: "0 24px 56px rgba(11,21,36,0.12)" }}
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      className={`card-premium ${styles.tint} group relative h-full overflow-hidden rounded-3xl border p-5 sm:p-7 md:p-8`}
+      style={
+        {
+          "--spot-x": `${spot.x}%`,
+          "--spot-y": `${spot.y}%`,
+          "--glow-color": styles.glowColor,
+        } as React.CSSProperties
+      }
+      onMouseMove={handleMove}
+      onMouseLeave={() => setSpot({ x: 50, y: 50 })}
     >
-      <div className={`absolute left-0 top-0 h-1 w-full origin-left ${styles.dot} opacity-60 transition-transform duration-500 group-hover:scale-x-110`} />
-      {icon && (
-        <motion.div
-          className={`mb-5 grid h-12 w-12 place-items-center rounded-2xl ring-1 ${styles.icon}`}
-          whileHover={reduce ? undefined : { rotate: [0, -6, 6, 0], scale: 1.06 }}
-          transition={{ duration: 0.45 }}
-        >
-          <div className="h-6 w-6 [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-current">{icon}</div>
-        </motion.div>
-      )}
-      <h3 className="mb-2 text-lg font-bold tracking-tight text-ink">{title}</h3>
-      <p className="text-[15px] leading-relaxed text-muted">{description}</p>
-      {showMore && (
-        <span className="mt-5 inline-flex items-center gap-1 font-display text-sm font-bold text-accent-deep transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent">
-          Learn More →
-        </span>
-      )}
+      <div className={`card-premium-glow ${styles.glow}`} aria-hidden />
+      <div className={`card-premium-accent-bar ${styles.bar}`} aria-hidden />
+      <div className="card-premium-floor" aria-hidden />
+
+      <div className="card-premium-body">
+        {icon && (
+          <motion.div
+            className={`card-premium-icon mb-5 rounded-xl ${styles.icon}`}
+            whileHover={reduce ? undefined : { scale: 1.05 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="h-6 w-6 [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-current">
+              {icon}
+            </div>
+          </motion.div>
+        )}
+        <h3 className="mb-2.5 text-lg font-extrabold tracking-tight text-ink">{title}</h3>
+        <p className="text-[15px] leading-relaxed text-muted">{description}</p>
+        {showMore && (
+          <span className="card-premium-cta">
+            Learn More
+            <span className="card-premium-cta-icon" aria-hidden>
+              →
+            </span>
+          </span>
+        )}
+      </div>
     </motion.div>
   );
 

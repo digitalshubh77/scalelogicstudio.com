@@ -29,11 +29,21 @@ export function SectionHead({
       {eyebrow && <Eyebrow light={lightEyebrow}>{eyebrow}</Eyebrow>}
       <h2
         className={cn(
-          "text-[clamp(1.75rem,3.5vw,2.625rem)] font-extrabold tracking-tight",
-          dark ? "text-white" : "text-ink"
+          "relative text-[clamp(1.75rem,3.5vw,2.625rem)] font-extrabold tracking-tight",
+          dark ? "text-white" : "text-ink",
         )}
       >
         {title}
+        {!dark && (
+          <span
+            className={cn(
+              "absolute -bottom-2 h-[3px] w-14 rounded-full opacity-90",
+              "bg-gradient-to-r from-accent to-signal",
+              center ? "left-1/2 -translate-x-1/2" : "left-0",
+            )}
+            aria-hidden
+          />
+        )}
       </h2>
       {description && (
         <p

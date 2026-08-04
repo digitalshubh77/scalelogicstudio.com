@@ -46,7 +46,7 @@ export default function HomePage() {
         title={
           <>
             <span className="!text-white">Grow Your Business With </span>
-            <span className="text-signal">Smart Meta Ads</span>
+            <span className="text-gradient-brand">Smart Meta Ads</span>
             <span className="!text-white"> & Quality Leads</span>
           </>
         }
@@ -110,7 +110,7 @@ export default function HomePage() {
       <GrowthShowcase />
 
       {/* ── ENGINE ── */}
-      <section id="how-it-works" className="section-dark scroll-mt-24 relative overflow-hidden bg-ink section-padding">
+      <section id="how-it-works" className="section-dark scroll-mt-24 relative overflow-hidden section-padding">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-0 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
           <div className="absolute -left-40 top-1/3 h-80 w-80 rounded-full bg-accent/8 blur-3xl" />
@@ -128,8 +128,8 @@ export default function HomePage() {
           </Reveal>
           <EnginePipeline />
           <Reveal>
-            <p className="mt-10 flex flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-[15px] text-white/65 backdrop-blur-sm">
-              <span className="grid h-6 w-6 place-items-center rounded-full bg-signal/20 text-xs font-bold text-signal">✓</span>
+            <p className="info-banner-3d mt-10 text-[15px] text-white/65">
+              <span className="info-banner-3d-badge">✓</span>
               You own the ad account and data behind every step.
             </p>
             <SectionMoreLink href="/how-it-works" label="See full process →" variant="dark" />
@@ -219,13 +219,13 @@ export default function HomePage() {
           </Reveal>
           <RevealStagger className="mx-auto grid max-w-4xl gap-4 md:grid-cols-3">
             {[
-              { num: "01", title: "Management Fee", desc: "Covers building and running your Engine.", color: "border-accent/30 bg-accent/8" },
-              { num: "02", title: "Performance Part", desc: "Tied to booked visits  -  paid for outcomes.", color: "border-signal/30 bg-signal/8" },
-              { num: "03", title: "Your Ad Spend", desc: "Paid directly to Meta. Fully transparent.", color: "border-ink/15 bg-ink/[0.04]" },
+              { num: "01", title: "Management Fee", desc: "Covers building and running your Engine.", color: "border-accent/35 bg-accent/10", tile: "tile-3d--amber" },
+              { num: "02", title: "Performance Part", desc: "Tied to booked visits  -  paid for outcomes.", color: "border-signal/35 bg-signal/10", tile: "tile-3d--teal" },
+              { num: "03", title: "Your Ad Spend", desc: "Paid directly to Meta. Fully transparent.", color: "border-ink/20 bg-ink/[0.03]", tile: "tile-3d--ink" },
             ].map((item) => (
               <RevealItem key={item.num}>
-                <div className={`rounded-3xl border p-7 text-center ${item.color}`}>
-                  <div className="mx-auto mb-4 grid h-10 w-10 place-items-center rounded-xl bg-white font-mono text-sm font-bold text-ink shadow-sm">
+                <div className={`tile-3d ${item.tile} relative rounded-3xl border p-7 text-center ${item.color}`}>
+                  <div className="tile-3d-num mx-auto mb-4 grid h-10 w-10 place-items-center rounded-xl bg-white font-mono text-sm font-bold text-ink">
                     {item.num}
                   </div>
                   <h3 className="mb-2 font-display text-lg font-bold text-ink">{item.title}</h3>

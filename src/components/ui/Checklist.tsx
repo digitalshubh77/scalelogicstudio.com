@@ -16,21 +16,16 @@ export function Checklist({
   className?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "surface-card divide-y divide-line/60 overflow-hidden rounded-3xl border-line/60 p-2",
-        className
-      )}
-    >
+    <div className={cn("checklist-premium divide-y divide-line/50 p-2", className)}>
       {items.map((item, i) => (
         <Reveal key={item.title} delay={i * 0.05}>
-          <div className="flex items-start gap-4 px-5 py-5 md:px-6">
+          <div className="checklist-premium-item flex items-start gap-4 px-5 py-5 md:px-6">
             <span
               className={cn(
                 "grid h-9 w-9 flex-none place-items-center rounded-xl text-sm font-bold",
                 item.negative
                   ? "bg-red-50 text-red-500 ring-1 ring-red-100"
-                  : "bg-gradient-to-br from-accent/20 to-accent/5 font-display text-accent-deep ring-1 ring-accent/15"
+                  : "checklist-premium-badge",
               )}
             >
               {item.icon ?? (item.negative ? "✕" : "✓")}

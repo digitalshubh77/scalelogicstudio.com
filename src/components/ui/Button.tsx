@@ -8,7 +8,7 @@ type ButtonVariant = "primary" | "ghost" | "ghost-dark" | "white";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-br from-accent via-accent to-accent-deep text-ink shadow-[0_4px_14px_rgba(242,169,60,0.4)] hover:shadow-[0_8px_28px_rgba(242,169,60,0.45)] hover:-translate-y-0.5 border-transparent active:translate-y-0",
+    "btn-premium bg-gradient-to-br from-accent via-accent to-accent-deep text-ink border-transparent",
   ghost:
     "bg-white/80 text-ink border-line/80 shadow-sm hover:border-ink/20 hover:bg-white hover:shadow-md hover:-translate-y-0.5 backdrop-blur-sm",
   "ghost-dark":

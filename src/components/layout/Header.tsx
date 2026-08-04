@@ -94,15 +94,14 @@ export function Header() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-[70] border-b transition-shadow duration-300",
-          "border-white/10 bg-[#0b1524]/96 backdrop-blur-xl",
-          scrolled && "shadow-[0_4px_24px_rgba(0,0,0,0.3)]",
+          "theme-header fixed inset-x-0 top-0 z-[70] border-b transition-shadow duration-300",
+          scrolled && "theme-header--scrolled",
           open && "border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.45)]",
         )}
       >
         <Container className="flex h-[62px] items-center justify-between md:h-[66px]">
           <Link href="/" className="flex shrink-0 items-center gap-2.5" onClick={closeMenu}>
-            <BrandLogo size={34} className="shrink-0 shadow-[0_0_16px_rgba(52,199,181,0.35)]" />
+            <BrandLogo size={34} className="shrink-0 shadow-[0_0_16px_rgba(16,185,129,0.3)]" />
             <div className="leading-tight">
               <span className="block font-display text-[13px] font-extrabold text-white sm:text-[14px]">
                 {BRAND_NAME}
@@ -136,9 +135,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <BookCallLink
-              className="hidden rounded-lg bg-gradient-to-r from-accent to-accent-deep px-4 py-2 font-display text-[13px] font-bold text-ink shadow-[0_4px_14px_rgba(242,169,60,0.4)] transition hover:-translate-y-0.5 sm:inline-flex"
-            >
+            <BookCallLink className="theme-nav-cta hidden sm:inline-flex">
               Book a Call →
             </BookCallLink>
             <HamburgerButton open={open} onClick={toggleMenu} />
@@ -173,7 +170,7 @@ export function Header() {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
               className={cn(
-                "mobile-menu-panel fixed inset-x-0 z-[65] overflow-hidden border-b border-white/10 bg-[#0b1524]/98 shadow-[0_24px_48px_rgba(0,0,0,0.45)] backdrop-blur-2xl lg:hidden",
+                "mobile-menu-panel fixed inset-x-0 z-[65] overflow-hidden border-b border-white/10 bg-[#060b18]/98 shadow-[0_24px_48px_rgba(0,0,0,0.45)] backdrop-blur-2xl lg:hidden",
                 NAVBAR_TOP,
               )}
             >
@@ -229,7 +226,7 @@ export function Header() {
 
                 <BookCallLink
                   onClick={closeMenu}
-                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-deep py-3.5 font-display text-[15px] font-bold text-ink shadow-[0_8px_24px_rgba(242,169,60,0.35)]"
+                  className="theme-nav-cta mt-5 flex w-full items-center justify-center gap-2 py-3.5 text-[15px]"
                 >
                   Book a Free Call →
                 </BookCallLink>

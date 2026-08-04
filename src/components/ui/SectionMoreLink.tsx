@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 type SectionMoreLinkProps = {
@@ -9,29 +8,39 @@ type SectionMoreLinkProps = {
   variant?: "light" | "dark";
 };
 
+function stripArrow(label: string) {
+  return label.replace(/\s*→\s*$/, "").trim();
+}
+
+function ArrowIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
 export function SectionMoreLink({
   href,
   label = "Read full page →",
   className,
   variant = "light",
 }: SectionMoreLinkProps) {
-  if (variant === "dark") {
-    return (
-      <Link
-        href={href}
-        className={cn(
-          "mt-8 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/8 px-5 py-3 text-sm font-semibold text-white transition hover:border-accent/40 hover:bg-accent/15 hover:text-accent",
-          className,
-        )}
-      >
-        {label}
-      </Link>
-    );
-  }
+  const text = stripArrow(label);
 
   return (
-    <Button href={href} variant="ghost" className={cn("mt-8", className)}>
-      {label}
-    </Button>
+    <Link
+      href={href}
+      className={cn(
+        "mt-8",
+        variant === "dark" ? "link-more-3d-dark" : "link-more-3d",
+        className,
+      )}
+    >
+      <span className="link-more-3d-icon">
+        <ArrowIcon />
+      </span>
+      {text}
+    </Link>
   );
 }

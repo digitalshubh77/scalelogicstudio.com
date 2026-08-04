@@ -23,10 +23,10 @@ export function FeatureCard({
   const inner = (
     <div
       className={cn(
-        "group/card h-full rounded-3xl border p-7 transition-all duration-300 md:p-8",
+        "group/card group h-full rounded-3xl border p-7 transition-all duration-300 md:p-8",
         dark
-          ? "border-white/10 bg-white/[0.04] backdrop-blur-sm hover:border-white/20 hover:bg-white/[0.07]"
-          : "surface-card surface-card-hover border-line/60 bg-card",
+          ? "card-3d-dark border-white/10 bg-white/[0.04] backdrop-blur-sm hover:border-white/20 hover:bg-white/[0.07]"
+          : "card-premium border-line/60",
         className
       )}
     >
@@ -44,16 +44,11 @@ export function FeatureCard({
         {description}
       </p>
       {showMore && (
-        <span className="mt-5 inline-flex items-center gap-1.5 font-display text-sm font-bold text-accent-deep transition-colors group-hover/card:text-accent">
+        <span className="card-premium-cta">
           Learn More
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            strokeWidth="2"
-            className="h-4 w-4 stroke-current transition-transform group-hover/card:translate-x-1"
-          >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
+          <span className="card-premium-cta-icon" aria-hidden>
+            →
+          </span>
         </span>
       )}
     </div>
