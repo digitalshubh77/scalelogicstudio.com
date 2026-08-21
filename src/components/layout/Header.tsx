@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { NAV_LINKS, BRAND_NAME } from "@/lib/constants";
-import { BrandLogo } from "@/components/ui/BrandLogo";
 import { BookCallLink } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -29,22 +29,22 @@ function HamburgerButton({
         "mobile-menu-toggle relative grid h-10 w-10 place-items-center rounded-xl border transition-colors duration-300 lg:hidden",
         open
           ? "border-accent/40 bg-accent/15"
-          : "border-white/15 bg-white/8 hover:border-white/25 hover:bg-white/12",
+          : "border-ink/10 bg-ink/5 hover:border-ink/20 hover:bg-ink/8",
       )}
     >
       <span className="relative flex h-4 w-5 flex-col items-center justify-center">
         <motion.span
-          className="absolute block h-[2px] w-5 origin-center rounded-full bg-white"
+          className="absolute block h-[2px] w-5 origin-center rounded-full bg-ink"
           animate={open ? { rotate: 45, y: 0 } : { rotate: 0, y: -6 }}
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
         />
         <motion.span
-          className="absolute block h-[2px] w-5 origin-center rounded-full bg-white"
+          className="absolute block h-[2px] w-5 origin-center rounded-full bg-ink"
           animate={open ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
           transition={{ duration: 0.2, ease: "easeInOut" }}
         />
         <motion.span
-          className="absolute block h-[2px] w-5 origin-center rounded-full bg-white"
+          className="absolute block h-[2px] w-5 origin-center rounded-full bg-ink"
           animate={open ? { rotate: -45, y: 0 } : { rotate: 0, y: 6 }}
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
         />
@@ -96,17 +96,23 @@ export function Header() {
         className={cn(
           "theme-header fixed inset-x-0 top-0 z-[70] border-b transition-shadow duration-300",
           scrolled && "theme-header--scrolled",
-          open && "border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.45)]",
+          open && "border-ink/10 shadow-[0_8px_32px_rgba(15,23,42,0.1)]",
         )}
       >
         <Container className="flex h-[62px] items-center justify-between md:h-[66px]">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5" onClick={closeMenu}>
-            <BrandLogo size={34} className="shrink-0 shadow-[0_0_16px_rgba(16,185,129,0.3)]" />
-            <div className="leading-tight">
-              <span className="block font-display text-[13px] font-extrabold text-white sm:text-[14px]">
-                {BRAND_NAME}
-              </span>
-            </div>
+          <Link
+            href="/"
+            className="relative z-10 flex h-[96px] w-[96px] shrink-0 items-center justify-center sm:h-[110px] sm:w-[110px]"
+            onClick={closeMenu}
+          >
+            <Image
+              src="/logo.png"
+              alt={BRAND_NAME}
+              width={500}
+              height={500}
+              priority
+              className="block h-full w-full object-contain"
+            />
           </Link>
 
           <nav className="hidden items-center gap-0.5 lg:flex">
@@ -118,13 +124,13 @@ export function Header() {
                   href={link.href}
                   className={cn(
                     "relative rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors",
-                    isActive ? "text-white" : "text-white/65 hover:text-white",
+                    isActive ? "text-ink" : "text-ink/55 hover:text-ink",
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-active"
-                      className="absolute inset-0 rounded-md bg-white/10"
+                      className="absolute inset-0 rounded-md bg-ink/6"
                       transition={{ type: "spring", stiffness: 400, damping: 32 }}
                     />
                   )}
