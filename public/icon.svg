@@ -1,21 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#34C7B5"/>
-      <stop offset="0.55" stop-color="#2EB8A8"/>
-      <stop offset="1" stop-color="#F2A93C"/>
-    </linearGradient>
-    <linearGradient id="shine" x1="5" y1="3" x2="20" y2="16" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fff" stop-opacity="0.42"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-
-  <rect width="32" height="32" rx="8" fill="url(#bg)"/>
-  <rect width="32" height="32" rx="8" fill="url(#shine)"/>
-
-  <!-- Centered rising growth bars -->
-  <rect x="7" y="17.5" width="4.5" height="7.5" rx="1.2" fill="#0B1524" fill-opacity="0.5"/>
-  <rect x="13.75" y="12.5" width="4.5" height="12.5" rx="1.2" fill="#0B1524" fill-opacity="0.78"/>
-  <rect x="20.5" y="7" width="4.5" height="18" rx="1.2" fill="#0B1524"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#0D1220"/>
+  <!-- The "A" from the Scale wordmark -->
+  <path d="M14.1 6.5h4.3L27 25.5h-4.7z" fill="#fff"/>
+  <path d="M12.4 14.2h4.5L11.7 25.5H5z" fill="#3F6DFF"/>
 </svg>

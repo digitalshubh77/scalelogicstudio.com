@@ -20,35 +20,30 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact Us"
         title={
           <>
-            Let&apos;s Talk About <span className="text-signal">Your Growth</span>
+            Let&apos;s talk about <span className="text-accent">your growth</span>
           </>
         }
         subtitle="Questions about Meta ads, booked site visits, or whether your area is open? Reach out. No sales scripts, just straight answers."
         image={PAGE_HERO_IMAGES.contact}
-        imagePriority
         trustItems={["Reply within hours", "No pressure", "Solar specialists only"]}
       />
 
-      <section className="section-white py-12 md:py-16">
+      <section className="section-white section-padding">
         <Container>
           <Reveal>
             <SectionHead
-              eyebrow="Get in touch"
-              title="Message Us or Pick a Channel"
+              title="Message us or pick a channel"
               description={`${BRAND_NAME} helps solar businesses get booked site visits from Meta ads.`}
             />
           </Reveal>
 
           <Reveal>
-            <div className="mt-6">
-              <ContactChannelsRow />
-            </div>
+            <ContactChannelsRow />
           </Reveal>
 
-          <div className="mt-8 grid items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
+          <div className="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
             <ContactForm />
             <Reveal>
               <ContactPageAside />
@@ -57,20 +52,17 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <section id="faq" className="scroll-mt-24 bg-surface/80 py-12 md:py-16">
+      <section id="faq" className="section-muted scroll-mt-16 section-padding">
         <Container>
           <Reveal>
             <SectionHead
-              eyebrow="FAQ"
-              title="Common Questions"
+              title="Common questions"
               description="Short answers. Still stuck? Message us above or book a free call."
             />
           </Reveal>
 
-          <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_280px]">
+          <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
             <FAQAccordion
-              compact
-              className="mx-0 max-w-none"
               groups={FULL_FAQ_GROUPS.map((g) => ({
                 category: g.category,
                 items: g.items.map((item) => ({ ...item })),
@@ -82,8 +74,7 @@ export default function ContactPage() {
       </section>
 
       <PageFinalCTA
-        eyebrow="Ready?"
-        title="Still Not Sure? Book a Free Call Instead"
+        title="Still not sure? Book a free call instead"
         description="We'll tell you straight if we can help your solar business, or if we can't."
       />
     </>

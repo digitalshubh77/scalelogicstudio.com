@@ -1,10 +1,7 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { SectionMoreLink } from "@/components/ui/SectionMoreLink";
 import { cn } from "@/lib/utils";
 
 export type WhoSegment = {
@@ -17,92 +14,70 @@ export type WhoSegment = {
   image: { src: string; alt: string };
 };
 
-function SegmentImage({ segment }: { segment: WhoSegment }) {
-  return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_16px_40px_rgba(11,21,36,0.08)]">
-      <Image
-        src={segment.image.src}
-        alt={segment.image.alt}
-        fill
-        sizes="(max-width: 1024px) 100vw, 520px"
-        className="object-cover"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
-      <div className="absolute bottom-0 left-0 right-0 p-4">
-        <p className="font-display text-sm font-bold text-white">{segment.tag}</p>
-      </div>
-    </div>
-  );
-}
-
 export function WhoWeHelpSegments({ segments }: { segments: WhoSegment[] }) {
-  const [active, setActive] = useState(segments[0]?.id ?? "");
-
   return (
-    <div className="mt-8">
-      <div className="flex flex-wrap gap-2 border-b border-line/70 pb-4">
+    <div>
+      <nav aria-label="Business types" className="flex flex-wrap gap-2.5">
         {segments.map((segment) => (
           <a
             key={segment.id}
             href={`#${segment.id}`}
-            onClick={() => setActive(segment.id)}
-            className={cn(
-              "rounded-full border px-4 py-2 font-display text-sm font-semibold transition",
-              active === segment.id
-                ? "border-accent/40 bg-accent/10 text-accent-deep"
-                : "border-line/70 bg-white text-muted hover:border-line hover:text-ink",
-            )}
+            className="inline-flex min-h-11 items-center rounded-lg border border-[#c6ccd9] px-4 font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
           >
             {segment.tag}
           </a>
         ))}
-      </div>
+      </nav>
 
-      <div className="divide-y divide-line/70">
+      <div className="mt-6">
         {segments.map((segment, i) => (
           <article
             key={segment.id}
             id={segment.id}
-            className="scroll-mt-28 grid items-center gap-8 py-10 md:py-12 lg:grid-cols-2 lg:gap-12"
+            className="grid scroll-mt-16 items-center gap-10 py-12 md:py-16 lg:grid-cols-2 lg:gap-20"
           >
-            <Reveal className={cn(i % 2 === 1 && "lg:order-2")}>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-accent-deep">{segment.tag}</p>
-              <h3 className="mt-2 font-display text-2xl font-bold text-ink md:text-[1.65rem]">{segment.title}</h3>
-              <p className="mt-3 text-base leading-relaxed text-muted">{segment.description}</p>
+            <div className={cn("relative aspect-[4/3] overflow-hidden rounded-lg", i % 2 === 0 && "lg:order-2")}>
+              <Image
+                src={segment.image.src}
+                alt={segment.image.alt}
+                fill
+                sizes="(max-width: 1023px) 100vw, 560px"
+                className="object-cover"
+              />
+            </div>
 
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+            <Reveal>
+              <p className="font-semibold text-accent">{segment.tag}</p>
+              <h3 className="mt-2 text-[clamp(1.5rem,2.6vw,2rem)] font-bold">{segment.title}</h3>
+              <p className="mt-4 text-lg leading-relaxed text-text">{segment.description}</p>
+
+              <div className="mt-7 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
                 <div>
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-red-500/80">The problem</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{segment.problem}</p>
+                  <p className="font-semibold text-ink">The problem</p>
+                  <p className="mt-1.5 leading-relaxed text-muted">{segment.problem}</p>
                 </div>
                 <div>
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-signal">How we help</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{segment.help}</p>
+                  <p className="font-semibold text-ink">How we help</p>
+                  <p className="mt-1.5 leading-relaxed text-muted">{segment.help}</p>
                 </div>
               </div>
 
-              <Button href="/book-a-call" className="mt-6">
-                Check If Your Area Is Open →
+              <Button href="/book-a-call" className="mt-8">
+                Check if your area is open
               </Button>
             </Reveal>
-
-            <div className={cn(i % 2 === 1 && "lg:order-1")}>
-              <SegmentImage segment={segment} />
-            </div>
           </article>
         ))}
       </div>
 
-      <Reveal>
-        <div className="mt-4 rounded-xl border border-line/60 bg-surface/50 px-5 py-4">
-          <p className="text-sm leading-relaxed text-muted">
-            <strong className="font-semibold text-ink">Note:</strong> Meta works best for small and medium commercial (factory, warehouse, society, showroom owners). For utility-scale, it supports a multi-channel approach — and we&apos;ll tell you that honestly.
-          </p>
-          <Link href="/contact" className="mt-3 inline-block text-sm font-semibold text-accent-deep hover:text-accent">
-            Not sure which fits you? Contact us →
-          </Link>
-        </div>
-      </Reveal>
+      <div className="mt-6 rounded-xl bg-surface p-7 md:p-9">
+        <p className="max-w-3xl text-lg leading-relaxed text-text">
+          <strong className="font-semibold text-ink">Is Meta right for commercial solar?</strong>{" "}
+          It works best for small and medium sites: factory, warehouse, society and showroom owners. For utility-scale, it supports a
+          multi-channel approach, and we&apos;ll tell you that honestly.
+        </p>
+        <SectionMoreLink href="/contact" label="Not sure which fits you? Contact us" className="mt-4" />
+      </div>
     </div>
   );
 }

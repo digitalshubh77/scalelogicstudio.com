@@ -1,282 +1,239 @@
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Checklist } from "@/components/ui/Checklist";
-import { Button, BookCallLink } from "@/components/ui/Button";
+import { BookCallLink } from "@/components/ui/Button";
+import { PlusIcon } from "@/components/ui/Icons";
 import { Reveal, RevealStagger, RevealItem } from "@/components/ui/Reveal";
 import { Hero } from "@/components/sections/Hero";
 import { GrowthShowcase } from "@/components/sections/GrowthShowcase";
 import { ResultsCallout } from "@/components/sections/ResultsCallout";
-import { EnginePipeline } from "@/components/sections/EnginePipeline";
+import { EngineStory } from "@/components/sections/EngineStory";
+import { PromisePanels } from "@/components/sections/PromisePanels";
+import { BookingForm } from "@/components/sections/BookingForm";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
-import { ColorCard } from "@/components/home/ColorCard";
-import { AboutVisual } from "@/components/home/AboutVisual";
-import { HomeFAQVisual } from "@/components/home/HomeFAQVisual";
+import { PageFinalCTA } from "@/components/pages/PageHero";
 import { SectionMoreLink } from "@/components/ui/SectionMoreLink";
+import { HOME_FAQ } from "@/lib/faq-data";
+import { INDUSTRIES } from "@/lib/industries";
+import { PAGE_HERO_IMAGES } from "@/lib/page-hero-images";
 import { siteMetadata } from "@/lib/site-metadata";
 
 export const metadata = siteMetadata.home;
 
-/* ─── Icons ─── */
-const trustIcons = {
-  key: (
-    <svg viewBox="0 0 24 24" fill="none" strokeWidth="2">
-      <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3" />
-    </svg>
-  ),
-  pin: (
-    <svg viewBox="0 0 24 24" fill="none" strokeWidth="2">
-      <path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11z" />
-      <circle cx="12" cy="10" r="2.5" />
-    </svg>
-  ),
-  chart: (
-    <svg viewBox="0 0 24 24" fill="none" strokeWidth="2">
-      <path d="M3 3v18h18" />
-      <path d="M7 14l3-3 3 3 5-6" />
-    </svg>
-  ),
-};
+const problems = [
+  { title: "Spend up, sales flat", description: "Ads run every month, but sales don't grow." },
+  { title: "Leads don't answer", description: "Many inquiries never pick up the phone." },
+  { title: "Team wastes time", description: "Low-quality leads consume your sales team's energy." },
+  { title: "Agency owns your data", description: "When you leave, all the learning stays with them." },
+];
+
+const pricing = [
+  { payee: "Paid to us", title: "Management fee", description: "Covers building and running your Engine." },
+  { payee: "Paid to us", title: "Performance part", description: "Tied to bookings or orders, so you pay for outcomes." },
+  { payee: "Paid to Meta", title: "Your ad spend", description: "Paid directly to Meta. Fully transparent, no markup." },
+];
 
 export default function HomePage() {
   return (
     <>
-      {/* ── HERO ── */}
-      <Hero
-        eyebrow="Digital Marketing Solution"
-        title={
-          <>
-            <span className="!text-white">Grow Your Business With </span>
-            <span className="text-gradient-brand">Smart Meta Ads</span>
-            <span className="!text-white"> & Quality Leads</span>
-          </>
-        }
-        subtitle="We are a digital marketing studio focused on Meta Ads, lead generation, and booked appointments  -  built for solar dealers, EPC teams, installers, and commercial solar teams."
-        showPanel
-        trustItems={[
-          "Data-driven campaigns",
-          "Transparent ROI reporting",
-          "Dedicated account manager",
-        ]}
-      />
+      <Hero />
 
-      {/* ── TRUST BENTO ── */}
-      <section className="section-white section-padding">
-        <Container>
-          <SectionHead
-            center
-            title="Why Solar Businesses Trust Us"
-            description="Simple. Transparent. Built only for solar."
-          />
-          <RevealStagger className="grid gap-4 md:grid-cols-3">
-            <RevealItem>
-              <ColorCard accent="amber" title="You Own Everything" description="Your ad account, pixel and leads stay with you  -  always." icon={trustIcons.key} />
-            </RevealItem>
-            <RevealItem>
-              <ColorCard accent="teal" title="One Business Per Area" description="We don't work with your competitor in your market." icon={trustIcons.pin} />
-            </RevealItem>
-            <RevealItem>
-              <ColorCard accent="coral" title="Clear Reporting" description="We focus on booked site visits, not vanity metrics." icon={trustIcons.chart} />
-            </RevealItem>
-          </RevealStagger>
-        </Container>
-      </section>
-
-      {/* ── PROBLEMS ── */}
-      <section className="section-muted section-padding">
+      <section className="section-padding">
         <Container>
           <Reveal>
             <SectionHead
-              eyebrow="Sound familiar?"
-              title="You Don't Have a Lead Problem. You Have a Lead Quality Problem."
-              description="Most solar businesses struggle with the same four things."
+              title="New studio. Not new to Meta ads."
+              description="Scale Logic Studio is built on 5+ years of running Meta ad campaigns. Every client gets the same three promises."
             />
           </Reveal>
-          <RevealStagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { title: "Spend Up, Sales Flat", desc: "Ads run every month, but installations don't grow.", accent: "amber" as const },
-              { title: "Leads Don't Answer", desc: "Many inquiries never pick up the phone.", accent: "coral" as const },
-              { title: "Team Wastes Time", desc: "Low-quality leads consume your sales team's energy.", accent: "teal" as const },
-              { title: "Agency Owns Your Data", desc: "When you leave, all the learning stays with them.", accent: "ink" as const },
-            ].map((item) => (
-              <RevealItem key={item.title}>
-                <ColorCard title={item.title} description={item.desc} accent={item.accent} />
-              </RevealItem>
-            ))}
-          </RevealStagger>
+          <PromisePanels />
         </Container>
       </section>
 
-      {/* ── HOW WE WORK SHOWCASE ── */}
+      <section className="section-muted section-padding">
+        <Container className="grid gap-10 lg:grid-cols-2 lg:gap-20">
+          <Reveal>
+            <SectionHead
+              title="You don't have a lead problem. You have a lead quality problem."
+              description="Most businesses running ads struggle with the same four things."
+              className=""
+            />
+          </Reveal>
+          <Reveal>
+            <Checklist items={problems} negative />
+          </Reveal>
+        </Container>
+      </section>
+
       <GrowthShowcase />
 
-      {/* ── ENGINE ── */}
-      <section id="how-it-works" className="section-dark scroll-mt-24 relative overflow-hidden section-padding">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-0 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
-          <div className="absolute -left-40 top-1/3 h-80 w-80 rounded-full bg-accent/8 blur-3xl" />
-          <div className="absolute -right-32 bottom-0 h-72 w-72 rounded-full bg-signal/6 blur-3xl" />
-        </div>
-        <Container className="relative z-[1]">
+      <section id="how-it-works" className="section-dark section-padding scroll-mt-16">
+        <Container>
           <Reveal>
             <SectionHead
-              eyebrow="Our Process"
               title="The Site-Survey Engine™"
-              description="A simple system designed to turn Meta Ads into booked site visits."
-              lightEyebrow
-              dark
+              description="The same four steps run behind every campaign, whatever you sell. You own the ad account and data behind every step."
             />
           </Reveal>
-          <EnginePipeline />
-          <Reveal>
-            <p className="info-banner-3d mt-10 text-[15px] text-white/65">
-              <span className="info-banner-3d-badge">✓</span>
-              You own the ad account and data behind every step.
-            </p>
-            <SectionMoreLink href="/how-it-works" label="See full process →" variant="dark" />
-          </Reveal>
+          <EngineStory />
+          <SectionMoreLink href="/how-it-works" label="See the full process" className="mt-12" />
         </Container>
       </section>
 
-      {/* ── RESULTS ── */}
-      <section id="results" className="scroll-mt-24 section-muted section-padding">
-        <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <SectionHead
-              eyebrow="How we measure"
-              title="Real Numbers — On Your Call, Not on This Site"
-              description="We track booked site visits and cost per visit live. We share those numbers with you on a call, not as marketing claims here."
-            />
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-signal/25 bg-signal/10 px-4 py-2 font-mono text-xs font-semibold text-signal">
-              <span className="h-2 w-2 rounded-full bg-signal animate-pulse-dot" />
-              A few areas still open
-            </span>
-            <SectionMoreLink href="/results" label="See how we measure results →" />
-          </Reveal>
-          <ResultsCallout />
-        </Container>
-      </section>
-
-      {/* ── WHO WE HELP ── */}
-      <section id="who-we-help" className="scroll-mt-24 section-white section-padding">
+      <section id="industries" className="section-padding scroll-mt-16">
         <Container>
           <Reveal>
             <SectionHead
-              eyebrow="Who we help"
-              title="Built for Solar Businesses That Can Close"
-              description="Pick your type  -  the system fits each one."
+              title="Different industries. One clear goal for each."
+              description="A travel agency and a solar dealer don't need the same ad. We pick the result that earns you money, then build the campaign around it."
             />
           </Reveal>
-          <RevealStagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { title: "Solar Dealers", desc: "Exclusive homeowners ready for a site visit  -  in your area only.", accent: "amber" as const },
-              { title: "EPC Companies", desc: "Booked site visits, not dead phone numbers.", accent: "teal" as const },
-              { title: "Solar Installers", desc: "Site visits that actually show up.", accent: "coral" as const },
-              { title: "Commercial Solar", desc: "Real decision-makers  -  not browsers.", accent: "ink" as const },
-            ].map((item) => (
-              <RevealItem key={item.title}>
-                <ColorCard title={item.title} description={item.desc} accent={item.accent} href="/who-we-help" showMore />
-              </RevealItem>
-            ))}
-          </RevealStagger>
-        </Container>
-      </section>
-
-      {/* ── ABOUT / WHY US ── */}
-      <section id="about" className="scroll-mt-24 section-muted section-padding">
-        <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <SectionHead
-              eyebrow="Why us"
-              title="A Specialist Partner, Not a General Agency"
-              description="We focus only on solar businesses and quality leads. No shared leads. No lock-in. Just honest reporting and results you can measure."
-            />
-            <Checklist
-              className="mt-8"
-              items={[
-                { title: "Solar Only", description: "We already know your customer." },
-                { title: "One Business Per Area", description: "Your competitor can't hire us locally." },
-                { title: "You Own Everything", description: "Account, pixel and leads stay yours." },
-                { title: "Fast Support", description: "Leads answered within minutes." },
-                { title: "Transparent Reporting", description: "See your cost per booked visit, live." },
-              ]}
-            />
-            <Button href="/about" className="mt-8">Learn About Us →</Button>
-          </Reveal>
-          <AboutVisual />
-        </Container>
-      </section>
-
-      {/* ── PRICING TEASER ── */}
-      <section id="pricing" className="scroll-mt-24 section-white section-padding">
-        <Container>
-          <Reveal>
-            <SectionHead
-              center
-              eyebrow="Pricing"
-              title="Honest Pricing. No Race to the Bottom."
-              description="A monthly fee + performance tied to booked visits. Ad spend goes directly to Meta  -  no markup."
-            />
-          </Reveal>
-          <RevealStagger className="mx-auto grid max-w-4xl gap-4 md:grid-cols-3">
-            {[
-              { num: "01", title: "Management Fee", desc: "Covers building and running your Engine.", color: "border-accent/35 bg-accent/10", tile: "tile-3d--amber" },
-              { num: "02", title: "Performance Part", desc: "Tied to booked visits  -  paid for outcomes.", color: "border-signal/35 bg-signal/10", tile: "tile-3d--teal" },
-              { num: "03", title: "Your Ad Spend", desc: "Paid directly to Meta. Fully transparent.", color: "border-ink/20 bg-ink/[0.03]", tile: "tile-3d--ink" },
-            ].map((item) => (
-              <RevealItem key={item.num}>
-                <div className={`tile-3d ${item.tile} relative rounded-3xl border p-7 text-center ${item.color}`}>
-                  <div className="tile-3d-num mx-auto mb-4 grid h-10 w-10 place-items-center rounded-xl bg-white font-mono text-sm font-bold text-ink">
-                    {item.num}
+          <RevealStagger className="border-b border-line">
+            {INDUSTRIES.map((item) => (
+              <RevealItem key={item.name}>
+                <div className="group relative grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-x-6 gap-y-3 border-t border-line py-5 lg:grid-cols-[9rem_minmax(0,1.1fr)_minmax(0,1.6fr)] lg:gap-x-10">
+                  <span
+                    className="absolute -top-px left-0 h-0.5 w-full origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100"
+                    aria-hidden
+                  />
+                  <div className="relative mx-2 h-20 -skew-x-[12deg] overflow-hidden lg:h-24">
+                    <div className="absolute inset-y-0 -inset-x-4 skew-x-[12deg]">
+                      <Image
+                        src={item.image.src}
+                        alt=""
+                        fill
+                        sizes="180px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
                   </div>
-                  <h3 className="mb-2 font-display text-lg font-bold text-ink">{item.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted">{item.desc}</p>
+                  <div>
+                    <h3 className="text-2xl font-bold">{item.name}</h3>
+                    <p className="mt-1 text-lg font-semibold text-accent first-letter:uppercase">{item.outcome}</p>
+                  </div>
+                  <p className="col-span-2 leading-relaxed text-muted lg:col-span-1 lg:text-lg">{item.description}</p>
                 </div>
               </RevealItem>
             ))}
           </RevealStagger>
-          <Reveal>
-            <p className="mt-8 text-center text-sm text-muted">
-              Real numbers for your market on the call.{" "}
-              <BookCallLink className="font-semibold text-accent-deep hover:text-accent">
-                book a free call →
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+            <p className="text-lg">
+              Don&apos;t see your industry?{" "}
+              <BookCallLink className="font-semibold text-accent underline underline-offset-4 hover:text-accent-deep">
+                Ask us on a free call
               </BookCallLink>
             </p>
-            <div className="mt-4 text-center">
-              <SectionMoreLink href="/pricing" label="View full pricing →" className="mt-0" />
+            <SectionMoreLink href="/who-we-help" label="See how we work with solar" className="" />
+          </div>
+        </Container>
+      </section>
+
+      <section id="results" className="section-muted section-padding scroll-mt-16">
+        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+          <Reveal>
+            <SectionHead
+              title="Real numbers, on your call"
+              description="We track bookings and cost per booking live. We share those numbers with you on a call, not as marketing claims here. A few areas are still open."
+              className=""
+            />
+            <SectionMoreLink href="/results" label="See how we measure results" className="mt-6" />
+          </Reveal>
+          <Reveal>
+            <ResultsCallout />
+          </Reveal>
+        </Container>
+      </section>
+
+      <section id="about" className="section-padding scroll-mt-16">
+        <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-lg lg:aspect-square">
+            <Image
+              src={PAGE_HERO_IMAGES.team.src}
+              alt={PAGE_HERO_IMAGES.team.alt}
+              fill
+              sizes="(max-width: 1023px) 100vw, 560px"
+              className="object-cover"
+            />
+          </Reveal>
+          <Reveal>
+            <SectionHead
+              title="A partner who answers for results"
+              description="We care about the quality of every lead, because that is what you can sell to. No shared leads. No lock-in. Just honest reporting and results you can measure."
+              className="mb-8"
+            />
+            <Checklist
+              items={[
+                { title: "Built for your industry", description: "Ads, audience and follow-up planned around how your customers buy." },
+                { title: "Fast support", description: "Leads answered within minutes." },
+                { title: "Transparent reporting", description: "See your cost per booking or order, live." },
+              ]}
+            />
+            <SectionMoreLink href="/about" label="Learn about us" />
+          </Reveal>
+        </Container>
+      </section>
+
+      <section id="pricing" className="section-muted section-padding scroll-mt-16">
+        <Container>
+          <Reveal>
+            <SectionHead
+              title="Honest pricing. No race to the bottom."
+              description="A monthly fee plus performance tied to results. Ad spend goes directly to Meta."
+            />
+            <div className="grid divide-y divide-line rounded-xl border border-line bg-white md:grid-cols-3 md:divide-x md:divide-y-0">
+              {pricing.map((item, i) => (
+                <div key={item.title} className="relative p-7 md:p-9">
+                  {i > 0 && (
+                    <span
+                      className="absolute left-7 top-0 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-accent text-white md:left-0 md:top-1/2 md:-translate-x-1/2"
+                      aria-hidden
+                    >
+                      <PlusIcon className="h-5 w-5" />
+                    </span>
+                  )}
+                  <p className="mb-2 font-semibold text-accent">{item.payee}</p>
+                  <h3 className="text-2xl font-bold">{item.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted">{item.description}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+              <p className="text-lg">
+                Want real numbers for your market?{" "}
+                <BookCallLink className="font-semibold text-accent underline underline-offset-4 hover:text-accent-deep">
+                  Book a free call
+                </BookCallLink>
+              </p>
+              <SectionMoreLink href="/pricing" label="View full pricing" className="" />
             </div>
           </Reveal>
         </Container>
       </section>
 
-      {/* ── FAQ ── */}
-      <section id="faq" className="scroll-mt-24 section-muted section-padding">
-        <Container className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-16">
-          <div>
-            <Reveal>
-              <SectionHead
-                eyebrow="Common questions"
-                title="Questions Solar Owners Ask Us"
-                description="Short, honest answers."
-              />
-            </Reveal>
-            <FAQAccordion
-              className="mx-0 max-w-none"
-              groups={[
-                {
-                  items: [
-                    { question: "Do Meta Ads work for solar businesses?", answer: "Yes  -  when they're set up to get booked site visits instead of cheap form fills. That's the difference between junk leads and real ones." },
-                    { question: "How do you measure success?", answer: "By your cost per booked site visit, and how many visits turn into installs. Not likes, reach, or impressions." },
-                    { question: "Do I own my ad account?", answer: "Yes, always. Your ad account, pixel, and leads stay in your name. We only get partner access." },
-                    { question: "How does pricing work?", answer: "A simple monthly fee plus a part tied to booked visits. Your ad spend is separate and paid directly to Meta. We share real numbers on the call." },
-                  ],
-                },
-              ]}
+      <section id="faq" className="section-padding scroll-mt-16">
+        <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-20">
+          <Reveal>
+            <SectionHead
+              title="Questions business owners ask us"
+              description="Short, honest answers."
+              className=""
             />
-            <SectionMoreLink href="/contact#faq" label="See all FAQs →" />
-          </div>
-          <HomeFAQVisual />
+            <SectionMoreLink href="/contact#faq" label="See all FAQs" className="mt-6" />
+          </Reveal>
+          <FAQAccordion groups={[{ items: HOME_FAQ.map((item) => ({ ...item })) }]} />
         </Container>
       </section>
+
+      <PageFinalCTA
+        title="Ready for ads that bring real customers?"
+        description="One business per area. You own everything. Real numbers on the call, not marketing claims."
+        aside={
+          <div className="w-full rounded-xl bg-white p-6 text-text shadow-[var(--shadow-panel)] sm:p-8 lg:max-w-[460px] lg:justify-self-end">
+            <BookingForm compact />
+          </div>
+        }
+      />
     </>
   );
 }

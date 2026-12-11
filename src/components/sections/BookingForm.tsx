@@ -6,19 +6,13 @@ import { FormEvent, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { WHATSAPP_URL } from "@/lib/constants";
 import { submitWeb3Form } from "@/lib/web3forms";
-import { cn } from "@/lib/utils";
 
 type BookingFormProps = {
   compact?: boolean;
   hideHeader?: boolean;
+  idPrefix?: string;
   className?: string;
 };
-
-const inputBase =
-  "w-full rounded-lg border border-line/70 bg-surface/40 px-3 text-ink shadow-[inset_0_1px_2px_rgba(11,21,36,0.04)] transition-all placeholder:text-muted/45 hover:border-line focus:border-accent focus:bg-white focus:outline-none focus:ring-[3px] focus:ring-accent/12";
-
-const inputFull = cn(inputBase, "py-3 text-[15px]");
-const inputCompact = cn(inputBase, "py-2.5 text-sm");
 
 function Field({
   id,
@@ -33,7 +27,7 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-1 block font-display text-xs font-semibold text-ink">
+      <label htmlFor={id} className="field-label">
         {label}
       </label>
       {children}
@@ -45,9 +39,8 @@ function formDataToObject(form: HTMLFormElement) {
   return Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
 }
 
-export function BookingForm({ compact = false, hideHeader = false, className }: BookingFormProps) {
+export function BookingForm({ compact = false, hideHeader = false, idPrefix = "bk", className }: BookingFormProps) {
   const router = useRouter();
-  const inputClass = compact ? inputCompact : inputFull;
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -76,59 +69,59 @@ export function BookingForm({ compact = false, hideHeader = false, className }: 
       <div className={className}>
         {!hideHeader && (
           <>
-            <h3 className="font-display text-base font-extrabold tracking-tight text-ink">
+            <h3 className="text-2xl font-bold">
               Check if your area is open
             </h3>
-            <p className="mt-0.5 text-xs text-muted">Free 30-min call · WhatsApp reply fast</p>
+            <p className="mt-1.5 text-muted">Free 30-minute call. We reply on WhatsApp.</p>
           </>
         )}
 
-        <form onSubmit={handleSubmit} className={hideHeader ? "" : "mt-3"}>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field id="bk-name" label="Your name">
-              <input id="bk-name" type="text" name="name" placeholder="Full name" required className={inputClass} />
+        <form onSubmit={handleSubmit} className={hideHeader ? "" : "mt-5"}>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field id={`${idPrefix}-name`} label="Your name">
+              <input id={`${idPrefix}-name`} type="text" name="name" placeholder="Full name" required className="field-input" />
             </Field>
-            <Field id="bk-phone" label="WhatsApp">
-              <input id="bk-phone" type="tel" name="whatsapp" placeholder="+91 …" required className={inputClass} />
+            <Field id={`${idPrefix}-phone`} label="WhatsApp">
+              <input id={`${idPrefix}-phone`} type="tel" name="whatsapp" placeholder="+91 …" required className="field-input" />
             </Field>
-            <Field id="bk-business" label="Solar business type">
+            <Field id={`${idPrefix}-business`} label="Business type">
               <input
-                id="bk-business"
+                id={`${idPrefix}-business`}
                 type="text"
                 name="business_type"
-                placeholder="Dealer, EPC, installer…"
+                placeholder="Solar, travel…"
                 required
-                className={inputClass}
+                className="field-input"
               />
             </Field>
-            <Field id="bk-budget" label="Monthly ad budget">
+            <Field id={`${idPrefix}-budget`} label="Monthly ad budget">
               <input
-                id="bk-budget"
+                id={`${idPrefix}-budget`}
                 type="text"
                 name="budget"
-                placeholder="e.g. ₹50,000 / month"
+                placeholder="e.g. ₹50,000"
                 required
-                className={inputClass}
+                className="field-input"
               />
             </Field>
           </div>
 
-          <Field id="bk-email" label="Email" className="mt-3">
-            <input id="bk-email" type="email" name="email" placeholder="you@company.com" required className={inputClass} />
+          <Field id={`${idPrefix}-email`} label="Email" className="mt-4">
+            <input id={`${idPrefix}-email`} type="email" name="email" placeholder="you@company.com" required className="field-input" />
           </Field>
 
-          {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+          {error && <p role="alert" className="mt-3 text-[15px] font-medium text-danger">{error}</p>}
 
-          <Button type="submit" disabled={submitting} className="mt-4 w-full py-3 text-sm" size="default">
-            {submitting ? "Sending…" : "Get My Free Call →"}
+          <Button type="submit" disabled={submitting} className="mt-5 w-full">
+            {submitting ? "Sending…" : "Get my free call"}
           </Button>
 
-          <p className="bk-muted mt-2.5 text-center text-[11px] leading-relaxed">
-            <a href={WHATSAPP_URL} className="font-semibold text-accent-deep hover:text-accent">
+          <p className="mt-4 text-center text-sm text-muted">
+            <a href={WHATSAPP_URL} className="font-semibold text-accent hover:text-accent-deep">
               WhatsApp us
             </a>
             {" · "}
-            <Link href="/privacy" className="text-accent-deep hover:text-accent">
+            <Link href="/privacy" className="text-accent hover:text-accent-deep">
               Privacy
             </Link>
           </p>
@@ -139,18 +132,18 @@ export function BookingForm({ compact = false, hideHeader = false, className }: 
 
   return (
     <div className={className}>
-      <h3 className="text-xl font-extrabold tracking-tight text-ink">Request your free call</h3>
-      <p className="mt-1 text-sm text-muted">Takes under a minute. We&apos;ll reply on WhatsApp fast.</p>
+      <h3 className="text-2xl font-bold">Request your free call</h3>
+      <p className="mt-1.5 text-muted">Takes under a minute. We&apos;ll reply on WhatsApp fast.</p>
 
       <form onSubmit={handleSubmit} className="mt-2">
-        <Field id="full-business" label="What kind of solar business do you run?" className="mt-4">
+        <Field id="full-business" label="What kind of business do you run?" className="mt-4">
           <input
             id="full-business"
             type="text"
             name="business_type"
-            placeholder="Solar dealer, EPC, installer…"
+            placeholder="Solar, real estate, travel, online store…"
             required
-            className={inputClass}
+            className="field-input"
           />
         </Field>
 
@@ -161,7 +154,7 @@ export function BookingForm({ compact = false, hideHeader = false, className }: 
             name="challenge"
             placeholder="Junk leads, no-shows, scaling…"
             required
-            className={inputClass}
+            className="field-input"
           />
         </Field>
 
@@ -172,36 +165,36 @@ export function BookingForm({ compact = false, hideHeader = false, className }: 
             name="budget"
             placeholder="e.g. ₹25,000 – ₹1,00,000"
             required
-            className={inputClass}
+            className="field-input"
           />
         </Field>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Field id="full-name" label="Name">
-            <input id="full-name" type="text" name="name" placeholder="Your name" required className={inputClass} />
+            <input id="full-name" type="text" name="name" placeholder="Your name" required className="field-input" />
           </Field>
           <Field id="full-company" label="Business name">
-            <input id="full-company" type="text" name="company" placeholder="Your business" required className={inputClass} />
+            <input id="full-company" type="text" name="company" placeholder="Your business" required className="field-input" />
           </Field>
         </div>
 
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Field id="full-whatsapp" label="WhatsApp number">
-            <input id="full-whatsapp" type="tel" name="whatsapp" placeholder="98765 43210" required className={inputClass} />
+            <input id="full-whatsapp" type="tel" name="whatsapp" placeholder="98765 43210" required className="field-input" />
           </Field>
           <Field id="full-email" label="Email">
-            <input id="full-email" type="email" name="email" placeholder="you@email.com" required className={inputClass} />
+            <input id="full-email" type="email" name="email" placeholder="you@email.com" required className="field-input" />
           </Field>
         </div>
 
-        {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
+        {error && <p role="alert" className="mt-4 text-[15px] font-medium text-danger">{error}</p>}
 
         <Button type="submit" disabled={submitting} className="mt-6 w-full" size="lg">
-          {submitting ? "Sending…" : "Request My Free Call"}
+          {submitting ? "Sending…" : "Request my free call"}
         </Button>
-        <p className="mt-3 text-center text-[13px] text-muted">
+        <p className="mt-3 text-center text-sm text-muted">
           By submitting, you agree to our{" "}
-          <Link href="/privacy" className="text-accent-deep hover:text-accent">
+          <Link href="/privacy" className="text-accent hover:text-accent-deep">
             Privacy Policy
           </Link>
           .
@@ -209,8 +202,8 @@ export function BookingForm({ compact = false, hideHeader = false, className }: 
       </form>
       <p className="mt-4 text-center text-sm text-muted">
         Prefer WhatsApp?{" "}
-        <a href={WHATSAPP_URL} className="font-semibold text-accent-deep hover:text-accent">
-          Message us directly →
+        <a href={WHATSAPP_URL} className="font-semibold text-accent hover:text-accent-deep">
+          Message us directly
         </a>
       </p>
     </div>

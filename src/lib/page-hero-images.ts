@@ -1,69 +1,63 @@
-/** Free Unsplash hero images  -  high quality, marketing/solar/business themed */
+const unsplash = (id: string, w = 1400) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+export const HERO_IMAGE = {
+  src: unsplash("1624397640148-949b1732bb0a", 1800),
+  alt: "Installer carrying a solar panel across a rooftop under a clear blue sky",
+} as const;
+
+/** Page hero photos (Unsplash) */
 export const PAGE_HERO_IMAGES = {
-  "how-it-works": {
-    src: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=80",
-    alt: "Solar panels on a residential roof at sunset",
-  },
   results: {
-    src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
-    alt: "Analytics dashboard with growth charts on a laptop",
+    src: unsplash("1551288049-bebda4e38f71"),
+    alt: "Analytics dashboard with charts on a screen",
   },
   "who-we-help": {
-    src: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1400&q=80",
-    alt: "Solar installation team working on rooftop panels",
+    src: HERO_IMAGE.src,
+    alt: HERO_IMAGE.alt,
   },
   pricing: {
-    src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
-    alt: "Business professional reviewing pricing and analytics",
+    src: unsplash("1460925895917-afdab827c52f"),
+    alt: "Laptop showing a campaign report",
   },
   about: {
-    src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80",
-    alt: "Creative team collaborating in a modern office",
-  },
-  faq: {
-    src: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=80",
-    alt: "Consultation meeting in a bright workspace",
+    src: unsplash("1508514177221-188b1cf16e9d"),
+    alt: "Line of solar panels under a wide blue sky",
   },
   "book-a-call": {
-    src: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=80",
-    alt: "Strategy call in a professional setting",
+    src: unsplash("1556761175-b413da4baf72"),
+    alt: "Team talking around a desk in a bright office",
   },
   contact: {
-    src: "https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=1400&q=80",
-    alt: "Customer support team ready to help",
+    src: unsplash("1497440001374-f26997328c1b"),
+    alt: "Solar panels on grass seen from above",
   },
-  privacy: {
-    src: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1400&q=80",
-    alt: "Documents and compliance paperwork",
+  team: {
+    src: unsplash("1522071820081-009f0129c71c"),
+    alt: "Team working together on laptops around a table",
   },
-  terms: {
-    src: "https://images.unsplash.com/photo-1589829545855-d1d08cbce953?auto=format&fit=crop&w=1400&q=80",
-    alt: "Legal documents on a desk",
-  },
-  "solar-leads": {
-    src: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1400&q=80",
-    alt: "Solar farm with panels under blue sky",
+  standards: {
+    src: unsplash("1621905251189-08b45d6a269e"),
+    alt: "Electrician in a hard hat and gloves working on a connection box",
   },
 } as const;
 
-/** Segment visuals for the Who We Help page */
+/** Segment photos, shared by the home page and Who We Help */
 export const WHO_WE_HELP_SEGMENT_IMAGES = {
   dealers: {
-    src: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80",
-    alt: "Residential solar panels on a home rooftop",
+    src: unsplash("1509391366360-2e959784a276", 1000),
+    alt: "Row of solar panels under a cloudy sky",
   },
   epc: {
-    src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80",
-    alt: "Solar EPC team collaborating on a project plan",
+    src: unsplash("1497435334941-8c899ee9e8e9", 1000),
+    alt: "Large solar site seen from the air",
   },
   installers: {
-    src: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80",
-    alt: "Solar installation crew working on rooftop panels",
+    src: unsplash("1559302504-64aae6ca6b6d", 1000),
+    alt: "Two installers in work gloves connecting a solar panel",
   },
   commercial: {
-    src: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=80",
-    alt: "Large commercial solar array on an industrial rooftop",
+    src: unsplash("1613665813446-82a78c468a1d", 1000),
+    alt: "Solar panels across an industrial roof at sunset",
   },
 } as const;
-
-export type PageHeroImageKey = keyof typeof PAGE_HERO_IMAGES;

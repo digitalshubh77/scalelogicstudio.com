@@ -19,10 +19,10 @@ export default function PrivacyPage() {
       subtitle="How we collect, use, and protect your personal data under India's Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025."
       meta={meta}
     >
-      <div className="space-y-8">
+      <div className="space-y-10">
         <LegalSection id="who-we-are" title="1. Who we are">
           <p>
-            {BRAND_NAME} (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) is a digital marketing studio operated by
+            {BRAND_NAME}{" "}(&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) is a digital marketing studio operated by
             Shubham Patil, based in Sangli, Maharashtra. We help solar businesses generate booked site visits using
             Meta (Facebook &amp; Instagram) ads.
           </p>

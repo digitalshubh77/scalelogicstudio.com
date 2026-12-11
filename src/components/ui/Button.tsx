@@ -7,14 +7,10 @@ import { useBookCall } from "@/components/book-call/BookCallProvider";
 type ButtonVariant = "primary" | "ghost" | "ghost-dark" | "white";
 
 const variants: Record<ButtonVariant, string> = {
-  primary:
-    "btn-premium bg-gradient-to-br from-accent via-accent to-accent-deep text-ink border-transparent",
-  ghost:
-    "bg-white/80 text-ink border-line/80 shadow-sm hover:border-ink/20 hover:bg-white hover:shadow-md hover:-translate-y-0.5 backdrop-blur-sm",
-  "ghost-dark":
-    "bg-white/5 text-white border-white/15 hover:border-white/30 hover:bg-white/10 hover:-translate-y-0.5 backdrop-blur-sm",
-  white:
-    "bg-white text-ink border-transparent shadow-[0_4px_20px_rgba(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.18)] hover:-translate-y-0.5",
+  primary: "bg-accent text-white border-accent hover:bg-accent-deep hover:border-accent-deep",
+  ghost: "bg-white text-ink border-[#c6ccd9] hover:border-ink",
+  "ghost-dark": "bg-transparent text-white border-white/40 hover:border-white hover:bg-white/10",
+  white: "bg-white text-ink border-white hover:bg-accent-soft hover:border-accent-soft",
 };
 
 type ButtonProps = {
@@ -30,9 +26,9 @@ type ButtonProps = {
 };
 
 const sizes = {
-  sm: "px-5 py-2.5 text-sm rounded-xl",
-  default: "px-6 py-3.5 text-[15px] rounded-2xl",
-  lg: "px-8 py-4 text-base rounded-2xl",
+  sm: "min-h-11 px-5 text-[15px]",
+  default: "min-h-12 px-6 text-base",
+  lg: "min-h-[52px] px-7 text-base",
 };
 
 const BOOK_CALL_PATHS = new Set(["/book-a-call", "#book-a-call"]);
@@ -50,7 +46,7 @@ export function Button({
 }: ButtonProps) {
   const { open } = useBookCall();
   const base = cn(
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap border font-display font-bold transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal focus-visible:outline-offset-2",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border font-semibold transition-colors duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60",
     sizes[size],
   );
   const classes = cn(base, variants[variant], className);

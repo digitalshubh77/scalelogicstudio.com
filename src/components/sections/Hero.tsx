@@ -1,154 +1,183 @@
 "use client";
 
-import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { staggerContainer, scaleIn } from "@/lib/animations";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { HeroBackground } from "@/components/sections/HeroBackground";
-import { HeroBookingCard } from "@/components/home/HeroBookingCard";
-import { LogoCloudDark } from "@/components/ui/LogoCloud";
-import { HomeTrustStrip } from "@/components/home/HomeTrustStrip";
+import { SectionMoreLink } from "@/components/ui/SectionMoreLink";
+import { HOME_TRUST_POINTS } from "@/lib/constants";
+import { INDUSTRIES } from "@/lib/industries";
+import { cn } from "@/lib/utils";
 
-type HeroProps = {
-  eyebrow: string;
-  title: React.ReactNode;
-  subtitle: string;
-  showPanel?: boolean;
-  show3D?: boolean;
-  trustItems?: string[];
-};
+const ROTATE_MS = 4200;
 
-const itemSpring = {
-  hidden: { opacity: 0, y: 32, filter: "blur(8px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
-
-const trustSpring = {
-  hidden: { opacity: 0, scale: 0.85, y: 12 },
-  visible: (i: number) => ({
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: { delay: 0.55 + i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
-  }),
-};
-
-export function Hero({
-  eyebrow,
-  title,
-  subtitle,
-  showPanel = false,
-  trustItems,
-}: HeroProps) {
+export function Hero() {
   const reduce = useReducedMotion();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(stageRef);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const running = !reduce && !paused && !hovering && inView;
+
+  useEffect(() => {
+    if (!running) return;
+    const timer = setTimeout(() => setActive((i) => (i + 1) % INDUSTRIES.length), ROTATE_MS);
+    return () => clearTimeout(timer);
+  }, [active, running]);
 
   return (
-    <section className="hero-dark hero-section hero-section--dm relative overflow-hidden pb-10 pt-6 md:pb-12 md:pt-8">
-      <HeroBackground />
+    <>
+      <section className="relative overflow-hidden">
+        <Container className="relative z-10 flex items-center pb-9 pt-10 sm:pt-14 lg:min-h-[clamp(560px,calc(100svh-150px),720px)] lg:py-16">
+          <div className="lg:w-[43%]">
+            <h1 className="text-[clamp(2.375rem,4.1vw,3.75rem)] font-extrabold leading-[1.06] tracking-[-0.03em]">
+              <span className="sr-only">
+                Meta ads that bring you bookings, orders and visits, for solar, real estate, e-commerce, travel and more
+              </span>
+              <span aria-hidden className="hero-rise block">
+                Meta ads that bring you
+                {/* pb/-mb leaves room for descenders inside the mask */}
+                <span className="relative -mb-[0.2em] block h-[1.26em] overflow-hidden whitespace-nowrap text-accent">
+                  <AnimatePresence initial={false}>
+                    <motion.span
+                      key={active}
+                      className="absolute left-0 top-0 block"
+                      initial={reduce ? false : { y: "110%" }}
+                      animate={{ y: 0 }}
+                      exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { y: "-110%" }}
+                      transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
+                    >
+                      {INDUSTRIES[active].outcome}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+              </span>
+            </h1>
+            <p className="hero-rise mt-6 max-w-[29rem] text-lg leading-relaxed [animation-delay:90ms]">
+              We plan, run and improve Meta ads for solar, real estate, e-commerce, travel and service businesses. We
+              report on customers who turn up, not on likes.
+            </p>
+            <div className="hero-rise mt-8 flex flex-col gap-x-7 gap-y-4 [animation-delay:180ms] sm:flex-row sm:items-center">
+              <Button bookCall size="lg">
+                Get a free strategy call
+              </Button>
+              <SectionMoreLink href="/how-it-works" label="See how it works" className="" />
+            </div>
+          </div>
+        </Container>
 
-      <div className="hero-noise pointer-events-none absolute inset-0 z-[1]" />
-      <div className="hero-scrim-left pointer-events-none absolute inset-0 z-[1]" />
-      <div className="hero-scrim-glow pointer-events-none absolute inset-0 z-[1]" />
-      <div className="hero-dm-light-panel pointer-events-none absolute inset-y-0 right-0 z-[1] hidden w-[52%] lg:block" />
-
-      <div className="hero-top-beam absolute inset-x-0 top-0 z-[2]" />
-
-      <Container className="relative z-[2]">
-        <motion.div
-          className="grid min-w-0 items-center gap-8 lg:grid-cols-2 lg:gap-12 xl:gap-16"
-          initial={reduce ? false : "hidden"}
-          animate={reduce ? undefined : "visible"}
-          variants={staggerContainer}
+        {/* Slanted industry panels, cut at the angle of the logo's "A" */}
+        <div
+          ref={stageRef}
+          role="group"
+          aria-label="Industries we work with"
+          onPointerEnter={(e) => e.pointerType === "mouse" && setHovering(true)}
+          onPointerLeave={() => setHovering(false)}
+          className="relative -mr-8 ml-11 flex h-[340px] gap-1.5 sm:ml-16 sm:h-[420px] lg:absolute lg:inset-y-0 lg:left-[51%] lg:right-[-62px] lg:mx-0 lg:h-auto lg:gap-2.5"
         >
-          <motion.div
-            variants={{
-              hidden: {},
-              visible: { transition: { staggerChildren: 0.11, delayChildren: 0.08 } },
-            }}
+          {INDUSTRIES.map((item, i) => {
+            const isActive = i === active;
+            return (
+              <button
+                key={item.name}
+                type="button"
+                aria-pressed={isActive}
+                aria-label={`${item.name}: ${item.outcome}`}
+                onClick={() => {
+                  setActive(i);
+                  setPaused(true);
+                }}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
+                style={{ flexGrow: isActive ? 1 : 0, animationDelay: `${120 + i * 70}ms` }}
+                className="hero-panel relative h-full min-w-0 basis-[30px] overflow-hidden bg-ink transition-[flex-grow] duration-700 ease-[cubic-bezier(0.3,0.7,0.2,1)] focus-visible:rounded-none focus-visible:outline-offset-[-4px] focus-visible:outline-white sm:basis-[52px] xl:basis-[62px]"
+              >
+                {/* Fixed-width photo: the panel opens like a window instead of stretching it */}
+                <span className="hero-unskew absolute inset-y-0 left-1/2 block w-[94vw] lg:w-[max(52vw,620px)]">
+                  <Image
+                    src={item.image.src}
+                    alt=""
+                    fill
+                    preload={i === 0}
+                    style={{ objectPosition: item.focus }}
+                    sizes="(max-width: 1023px) 94vw, 52vw"
+                    className={cn(
+                      "object-cover transition-[scale,opacity] duration-1000",
+                      isActive ? "scale-100 opacity-100" : "scale-110 opacity-60",
+                    )}
+                  />
+                </span>
+
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink/90 to-transparent transition-opacity duration-500",
+                    isActive ? "opacity-100" : "opacity-70",
+                  )}
+                />
+
+                {/* Closed: name runs up the slant */}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute bottom-5 left-1/2 -translate-x-1/2 rotate-180 whitespace-nowrap text-[15px] font-semibold text-white transition-opacity duration-300 [writing-mode:vertical-rl] sm:text-base",
+                    isActive && "opacity-0",
+                  )}
+                >
+                  {item.name}
+                </span>
+
+                {/* Open: name and what we bring in */}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute bottom-5 left-6 block origin-bottom-left skew-x-[12deg] whitespace-nowrap text-left text-white transition-opacity lg:bottom-8 lg:left-9",
+                    isActive ? "opacity-100 delay-300 duration-500" : "opacity-0 duration-150",
+                  )}
+                >
+                  <span className="block font-display text-2xl font-bold lg:text-3xl">{item.name}</span>
+                  <span className="mt-0.5 block text-white/85 lg:text-lg">More {item.outcome}</span>
+                </span>
+
+                {isActive && running && (
+                  <span
+                    aria-hidden
+                    className="hero-progress absolute inset-x-0 bottom-0 h-1 origin-left bg-accent-light"
+                    style={{ animationDuration: `${ROTATE_MS}ms` }}
+                  />
+                )}
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            onClick={() => setPaused((v) => !v)}
+            aria-label={paused ? "Play industry slideshow" : "Pause industry slideshow"}
+            className="absolute right-12 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-ink/70 text-white transition-colors hover:bg-ink lg:right-[86px] lg:top-6 motion-reduce:hidden"
           >
-            <motion.span
-              className="hero-eyebrow hero-eyebrow-glow mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em]"
-              variants={itemSpring}
-            >
-              <motion.span
-                className="h-1.5 w-1.5 rounded-full bg-signal"
-                animate={reduce ? undefined : { scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-              {eyebrow}
-            </motion.span>
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
+              {paused ? <path d="M8 5.5v13l10.5-6.5z" /> : <path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z" />}
+            </svg>
+          </button>
+        </div>
+      </section>
 
-            <motion.h1
-              className="hero-title text-[clamp(1.5rem,5vw,3.1rem)] font-black leading-[1.1] tracking-[-0.03em]"
-              variants={itemSpring}
-            >
-              {title}
-            </motion.h1>
-
-            <motion.p
-              className="hero-subtitle mt-4 max-w-lg text-base leading-relaxed md:text-[17px]"
-              variants={itemSpring}
-            >
-              {subtitle}
-            </motion.p>
-
-            <motion.div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" variants={itemSpring}>
-              <motion.div
-                className="hero-cta-glow w-full sm:w-auto sm:rounded-2xl"
-                whileHover={reduce ? undefined : { scale: 1.04 }}
-                whileTap={reduce ? undefined : { scale: 0.98 }}
+      <section aria-label="Why businesses choose us" className="section-dark relative z-10">
+        <Container>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-3 py-6 font-semibold text-white lg:flex lg:justify-between">
+            {HOME_TRUST_POINTS.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-2.5 before:mt-[0.3em] before:h-3.5 before:w-1.5 before:flex-none before:-skew-x-[24deg] before:bg-accent-light"
               >
-                <Button href="#hero-book-call" size="lg" className="w-full justify-center sm:w-auto">
-                  Get Free Strategy Call →
-                </Button>
-              </motion.div>
-              <Link
-                href="/how-it-works"
-                className="hero-ghost-link inline-flex w-full items-center justify-center gap-1 rounded-xl px-4 py-3 text-sm font-semibold sm:w-auto sm:justify-start"
-              >
-                See how it works →
-              </Link>
-            </motion.div>
-
-            {trustItems && (
-              <motion.div className="mt-6 flex flex-wrap gap-2" variants={itemSpring}>
-                {trustItems.map((item, i) => (
-                  <motion.span
-                    key={item}
-                    custom={i}
-                    initial={reduce ? false : "hidden"}
-                    animate={reduce ? undefined : "visible"}
-                    variants={trustSpring}
-                    whileHover={reduce ? undefined : { y: -3 }}
-                    className="hero-trust-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium"
-                  >
-                    <span className="text-signal">✓</span>
-                    {item}
-                  </motion.span>
-                ))}
-              </motion.div>
-            )}
-
-            <LogoCloudDark title="Platforms we advertise on" />
-          </motion.div>
-
-          {showPanel && (
-            <motion.div className="relative w-full min-w-0" variants={scaleIn}>
-              <HeroBookingCard />
-            </motion.div>
-          )}
-        </motion.div>
-
-        <HomeTrustStrip />
-      </Container>
-
-      <div className="hero-bottom-fade absolute inset-x-0 bottom-0 z-[2]" />
-    </section>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+    </>
   );
 }

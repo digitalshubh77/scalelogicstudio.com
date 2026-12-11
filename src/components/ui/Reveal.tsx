@@ -1,8 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { fadeUp } from "@/lib/animations";
 
+/* Reduced motion is handled once by <MotionConfig> in BookCallProvider. Branching on it
+   here would mismatch the server HTML and leave sections stuck at opacity 0. */
 export function Reveal({
   children,
   className,
@@ -12,12 +14,6 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
-
-  if (reduce) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       className={className}
@@ -47,12 +43,6 @@ export function RevealStagger({
   children: React.ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-
-  if (reduce) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       className={className}
@@ -61,7 +51,7 @@ export function RevealStagger({
       viewport={{ once: true, margin: "-40px" }}
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: 0.12 } },
+        visible: { transition: { staggerChildren: 0.07 } },
       }}
     >
       {children}
@@ -76,12 +66,6 @@ export function RevealItem({
   children: React.ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-
-  if (reduce) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div className={className} variants={fadeUp}>
       {children}

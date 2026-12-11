@@ -8,7 +8,6 @@ Next.js marketing site for **Creative minds** (Meta Ads & lead generation).
 - TypeScript
 - Tailwind CSS v4
 - Framer Motion
-- Three.js (hero background)
 
 ## Local development
 

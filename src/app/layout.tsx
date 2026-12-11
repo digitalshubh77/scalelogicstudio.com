@@ -1,4 +1,4 @@
-import { Archivo, Inter, Space_Mono } from "next/font/google";
+import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
 import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
@@ -10,32 +10,24 @@ import { MetaPixel } from "@/components/tracking/MetaPixel";
 import { CookieConsent } from "@/components/tracking/CookieConsent";
 import { BRAND_NAME, SITE_URL } from "@/lib/constants";
 
-const inter = Inter({
-  variable: "--font-inter",
+const heading = Red_Hat_Display({
+  variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const text = Red_Hat_Text({
+  variable: "--font-text",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
-});
-
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Scale Logic Studio — Meta Ads for Solar Businesses That Book Site Visits",
+    default: "Scale Logic Studio — Meta Ads That Bring Bookings, Orders & Visits",
     template: "%s | Scale Logic Studio",
   },
   description:
-    "We turn Meta ads into booked solar site visits — not junk form fills. For dealers, EPC, installers & C&I. One business per area. You own everything.",
+    "Meta ads for solar, real estate, e-commerce, travel, education and healthcare businesses. Real bookings and orders, not junk leads. You own everything.",
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -53,12 +45,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${archivo.variable} ${spaceMono.variable} overflow-x-hidden`}>
-      <body className="min-h-screen overflow-x-hidden bg-surface pb-[68px] font-sans text-text antialiased md:pb-0">
+    <html lang="en" className={`${heading.variable} ${text.variable}`}>
+      <body className="min-h-screen pb-[73px] md:pb-0">
         <MetaPixel />
         <BookCallProvider>
           <Header />
-          <main className="max-w-full overflow-x-hidden">{children}</main>
+          <main>{children}</main>
           <Footer />
           <MobileBar />
           <WhatsAppFloat />

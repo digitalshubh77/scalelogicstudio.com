@@ -2,14 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { WHATSAPP_URL } from "@/lib/constants";
 import { submitWeb3Form } from "@/lib/web3forms";
-
-const inputClass =
-  "w-full rounded-lg border border-line/70 bg-surface/40 px-3 py-2.5 text-sm text-ink shadow-[inset_0_1px_2px_rgba(11,21,36,0.04)] transition-all placeholder:text-muted/45 hover:border-line focus:border-accent focus:bg-white focus:outline-none focus:ring-[3px] focus:ring-accent/12";
 
 function Field({
   id,
@@ -24,7 +20,7 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-1 block font-display text-xs font-semibold text-ink">
+      <label htmlFor={id} className="field-label">
         {label}
       </label>
       {children}
@@ -34,7 +30,6 @@ function Field({
 
 export function ContactForm() {
   const router = useRouter();
-  const reduce = useReducedMotion();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -59,79 +54,61 @@ export function ContactForm() {
   }
 
   return (
-    <motion.div
-      className="relative h-full overflow-hidden rounded-2xl border border-line/60 bg-white shadow-[0_16px_48px_rgba(11,21,36,0.08)]"
-      initial={reduce ? false : { opacity: 0, y: 20 }}
-      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-    >
-      <div className="relative border-b border-line/50 bg-gradient-to-r from-ink to-[#101e32] px-5 py-4">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-white/55">
-              <span className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse-dot" />
-              Reply in &lt; 4 hrs
-            </span>
-            <h3 className="mt-1 font-display text-lg font-extrabold tracking-tight text-white">Send a message</h3>
-          </div>
-          <span className="hidden rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[10px] font-medium text-white/60 sm:block">
-            Solar only
-          </span>
-        </div>
-      </div>
+    <div className="rounded-xl border border-line bg-white p-6 shadow-[var(--shadow-panel)] md:p-8">
+      <h2 className="text-2xl font-bold">Send a message</h2>
+      <p className="mt-1.5 text-muted">We usually reply within 4 hours.</p>
 
-      <form onSubmit={handleSubmit} className="relative p-5">
+      <form onSubmit={handleSubmit} className="mt-6">
         <input type="hidden" name="_subject" value="New contact form message" />
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field id="contact-name" label="Your name">
-            <input id="contact-name" type="text" name="name" placeholder="Full name" required className={inputClass} />
+            <input id="contact-name" type="text" name="name" placeholder="Full name" required className="field-input" />
           </Field>
           <Field id="contact-phone" label="WhatsApp / Phone">
-            <input id="contact-phone" type="tel" name="phone" placeholder="+91 …" required className={inputClass} />
+            <input id="contact-phone" type="tel" name="phone" placeholder="+91 …" required className="field-input" />
           </Field>
           <Field id="contact-email" label="Email">
-            <input id="contact-email" type="email" name="email" placeholder="you@company.com" required className={inputClass} />
+            <input id="contact-email" type="email" name="email" placeholder="you@company.com" required className="field-input" />
           </Field>
           <Field id="contact-business" label="Business name">
-            <input id="contact-business" type="text" name="business_name" placeholder="Solar company" required className={inputClass} />
+            <input id="contact-business" type="text" name="business_name" placeholder="Solar company" required className="field-input" />
           </Field>
           <Field id="contact-city" label="City / area">
-            <input id="contact-city" type="text" name="city" placeholder="Pune, Maharashtra" required className={inputClass} />
+            <input id="contact-city" type="text" name="city" placeholder="Pune, Maharashtra" required className="field-input" />
           </Field>
           <Field id="contact-topic" label="Topic">
-            <input id="contact-topic" type="text" name="topic" placeholder="Ads, pricing, area…" required className={inputClass} />
+            <input id="contact-topic" type="text" name="topic" placeholder="Ads, pricing, area…" required className="field-input" />
           </Field>
         </div>
 
-        <Field id="contact-message" label="Message" className="mt-3">
+        <Field id="contact-message" label="Message" className="mt-4">
           <textarea
             id="contact-message"
             name="message"
             rows={3}
             placeholder="Briefly describe your business and what you need help with…"
             required
-            className={`${inputClass} min-h-[88px] resize-none`}
+            className="field-input min-h-[120px] resize-y"
           />
         </Field>
 
-        {error && <p className="mt-3 text-xs text-red-600">{error}</p>}
+        {error && <p role="alert" className="mt-4 text-[15px] font-medium text-danger">{error}</p>}
 
-        <Button type="submit" disabled={submitting} className="mt-4 w-full py-3 text-sm">
-          {submitting ? "Sending…" : "Send Message →"}
+        <Button type="submit" disabled={submitting} className="mt-5 w-full">
+          {submitting ? "Sending…" : "Send message"}
         </Button>
 
-        <p className="mt-3 text-center text-[11px] leading-relaxed text-muted">
-          <a href={WHATSAPP_URL} className="font-semibold text-accent-deep hover:text-accent">
+        <p className="mt-4 text-center text-sm text-muted">
+          <a href={WHATSAPP_URL} className="font-semibold text-accent hover:text-accent-deep">
             WhatsApp us
           </a>
           {" · "}
-          <Link href="/privacy" className="text-accent-deep hover:text-accent">
+          <Link href="/privacy" className="text-accent hover:text-accent-deep">
             Privacy
           </Link>
         </p>
       </form>
-    </motion.div>
+    </div>
   );
 }

@@ -1,66 +1,20 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Container } from "@/components/ui/Container";
-import { NAV_LINKS, BRAND_NAME } from "@/lib/constants";
-import { BookCallLink } from "@/components/ui/Button";
+import { BrandLogo } from "@/components/ui/BrandLogo";
+import { Button } from "@/components/ui/Button";
+import { NAV_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-
-const NAVBAR_TOP = "top-[62px] md:top-[66px]";
-
-function HamburgerButton({
-  open,
-  onClick,
-}: {
-  open: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={open ? "Close menu" : "Open menu"}
-      aria-expanded={open}
-      onClick={onClick}
-      className={cn(
-        "mobile-menu-toggle relative grid h-10 w-10 place-items-center rounded-xl border transition-colors duration-300 lg:hidden",
-        open
-          ? "border-accent/40 bg-accent/15"
-          : "border-ink/10 bg-ink/5 hover:border-ink/20 hover:bg-ink/8",
-      )}
-    >
-      <span className="relative flex h-4 w-5 flex-col items-center justify-center">
-        <motion.span
-          className="absolute block h-[2px] w-5 origin-center rounded-full bg-ink"
-          animate={open ? { rotate: 45, y: 0 } : { rotate: 0, y: -6 }}
-          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-        />
-        <motion.span
-          className="absolute block h-[2px] w-5 origin-center rounded-full bg-ink"
-          animate={open ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
-          transition={{ duration: 0.2, ease: "easeInOut" }}
-        />
-        <motion.span
-          className="absolute block h-[2px] w-5 origin-center rounded-full bg-ink"
-          animate={open ? { rotate: -45, y: 0 } : { rotate: 0, y: 6 }}
-          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-        />
-      </span>
-    </button>
-  );
-}
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("");
-
   const closeMenu = useCallback(() => setOpen(false), []);
-  const toggleMenu = useCallback(() => setOpen((v) => !v), []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
@@ -70,20 +24,13 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    setActive(pathname);
-  }, [pathname]);
-
-  useEffect(() => {
     if (!open) return;
-
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeMenu();
     };
     window.addEventListener("keydown", onKey);
-
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
@@ -94,151 +41,101 @@ export function Header() {
     <>
       <header
         className={cn(
-          "theme-header fixed inset-x-0 top-0 z-[70] border-b transition-shadow duration-300",
-          scrolled && "theme-header--scrolled",
-          open && "border-ink/10 shadow-[0_8px_32px_rgba(15,23,42,0.1)]",
+          "fixed inset-x-0 top-0 z-[70] border-b bg-white transition-colors duration-200",
+          scrolled || open ? "border-line" : "border-transparent",
         )}
       >
-        <Container className="flex h-[62px] items-center justify-between md:h-[66px]">
-          <Link
-            href="/"
-            className="relative z-10 flex h-[96px] w-[96px] shrink-0 items-center justify-center sm:h-[110px] sm:w-[110px]"
-            onClick={closeMenu}
-          >
-            <Image
-              src="/logo.png"
-              alt={BRAND_NAME}
-              width={500}
-              height={500}
-              priority
-              className="block h-full w-full object-contain"
-            />
+        <Container className="flex h-[68px] items-center justify-between gap-6 md:h-[76px]">
+          <Link href="/" onClick={closeMenu} className="shrink-0">
+            <BrandLogo priority />
           </Link>
 
-          <nav className="hidden items-center gap-0.5 lg:flex">
-            {NAV_LINKS.map((link) => {
-              const isActive = active === link.href;
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            {NAV_LINKS.filter((link) => link.href !== "/").map((link) => {
+              const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "relative rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors",
-                    isActive ? "text-ink" : "text-ink/55 hover:text-ink",
+                    "relative px-3.5 py-2 text-[15px] font-medium transition-colors",
+                    isActive
+                      ? "text-ink after:absolute after:inset-x-3.5 after:bottom-0.5 after:h-0.5 after:bg-accent"
+                      : "text-muted hover:text-ink",
                   )}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-0 rounded-md bg-ink/6"
-                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                    />
-                  )}
-                  <span className="relative z-[1]">{link.label}</span>
+                  {link.label}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <BookCallLink className="theme-nav-cta hidden sm:inline-flex">
-              Book a Call →
-            </BookCallLink>
-            <HamburgerButton open={open} onClick={toggleMenu} />
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:block">
+              <Button bookCall size="sm">
+                Book a free call
+              </Button>
+            </div>
+            <button
+              type="button"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+              className="-mr-2 grid h-11 w-11 place-items-center text-ink lg:hidden"
+            >
+              <span className="relative block h-3.5 w-6">
+                <span
+                  className={cn(
+                    "absolute left-0 block h-0.5 w-6 bg-current transition-all duration-200",
+                    open ? "top-1.5 rotate-45" : "top-0",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "absolute left-0 block h-0.5 w-6 bg-current transition-all duration-200",
+                    open ? "top-1.5 -rotate-45" : "top-3",
+                  )}
+                />
+              </span>
+            </button>
           </div>
         </Container>
       </header>
 
-      <div className="h-[62px] md:h-[66px]" aria-hidden />
+      <div className="h-[68px] md:h-[76px]" aria-hidden />
 
       <AnimatePresence>
         {open && (
-          <>
-            {/* Backdrop  -  tap to close */}
-            <motion.button
-              type="button"
-              aria-label="Close menu"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className={cn("fixed inset-0 z-[60] bg-[#030810]/70 backdrop-blur-[3px] lg:hidden", NAVBAR_TOP)}
-              onClick={closeMenu}
-            />
-
-            {/* Slide-down panel  -  sits below header; hamburger stays visible above */}
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Mobile navigation"
-              initial={{ opacity: 0, y: -16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-              className={cn(
-                "mobile-menu-panel fixed inset-x-0 z-[65] overflow-hidden border-b border-white/10 bg-[#060b18]/98 shadow-[0_24px_48px_rgba(0,0,0,0.45)] backdrop-blur-2xl lg:hidden",
-                NAVBAR_TOP,
-              )}
-            >
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-accent/5 via-transparent to-signal/5" />
-
-              <Container className="relative py-5 pb-8">
-                <div className="mb-4 flex items-center justify-between border-b border-white/8 pb-4">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">
-                    Menu
-                  </span>
-                  <button
-                    type="button"
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-0 bottom-0 top-[68px] z-[58] overflow-y-auto bg-white md:top-[76px] lg:hidden"
+          >
+            <Container className="pb-28 pt-4">
+              <nav aria-label="Mobile" className="divide-y divide-line">
+                {NAV_LINKS.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
                     onClick={closeMenu}
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/6 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white/75 transition hover:border-white/20 hover:bg-white/10 hover:text-white"
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className={cn(
+                      "block py-4 font-display text-2xl font-bold",
+                      pathname === link.href ? "text-accent" : "text-ink",
+                    )}
                   >
-                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
-                      <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" />
-                    </svg>
-                    Close
-                  </button>
-                </div>
-
-                <nav className="flex flex-col gap-1">
-                  {NAV_LINKS.map((link, i) => {
-                    const isActive = active === link.href;
-                    return (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        onClick={closeMenu}
-                        className={cn(
-                          "group flex items-center justify-between rounded-xl px-3 py-3.5 transition-colors",
-                          isActive
-                            ? "bg-white/10 text-accent"
-                            : "text-white/85 hover:bg-white/6 hover:text-white",
-                        )}
-                      >
-                        <span className="font-display text-[17px] font-bold">{link.label}</span>
-                        <span
-                          className={cn(
-                            "grid h-8 w-8 place-items-center rounded-lg border text-sm transition",
-                            isActive
-                              ? "border-accent/30 bg-accent/15 text-accent"
-                              : "border-white/10 bg-white/5 text-white/40 group-hover:border-white/20 group-hover:text-white/70",
-                          )}
-                        >
-                          →
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </nav>
-
-                <BookCallLink
-                  onClick={closeMenu}
-                  className="theme-nav-cta mt-5 flex w-full items-center justify-center gap-2 py-3.5 text-[15px]"
-                >
-                  Book a Free Call →
-                </BookCallLink>
-              </Container>
-            </motion.div>
-          </>
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+            </Container>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

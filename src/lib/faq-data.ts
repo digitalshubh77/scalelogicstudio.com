@@ -1,13 +1,13 @@
 export const HOME_FAQ = [
   {
-    question: "Do Meta Ads work for solar businesses?",
+    question: "Which industries do you work with?",
     answer:
-      "Yes  -  when they're set up to get booked site visits instead of cheap form fills. That's the difference between junk leads and real ones.",
+      "Solar, real estate, e-commerce, travel, education and healthcare. If yours isn't on the list, ask us. If we're not the right fit, we'll say so.",
   },
   {
     question: "How do you measure success?",
     answer:
-      "By your cost per booked site visit, and how many visits turn into installs. Not likes, reach, or impressions.",
+      "By what a real customer costs you: a booked visit, an appointment or an order, depending on your business. Not likes, reach or impressions.",
   },
   {
     question: "Do I own my ad account?",
@@ -17,7 +17,7 @@ export const HOME_FAQ = [
   {
     question: "How does pricing work?",
     answer:
-      "A simple monthly fee plus a part tied to booked visits. Your ad spend is separate and paid directly to Meta. We share real numbers on the call.",
+      "A simple monthly fee plus a part tied to results. Your ad spend is separate and paid directly to Meta. We share real numbers on the call.",
   },
 ] as const;
 
@@ -28,7 +28,7 @@ export const FULL_FAQ_GROUPS = [
       {
         question: "Do Meta ads work for solar businesses?",
         answer:
-          "Yes  -  when they're set up to get booked site visits instead of cheap form fills. The channel reaches the large pool of homeowners who haven't started searching yet; the setup decides lead quality.",
+          "Yes – when they're set up to get booked site visits instead of cheap form fills. The channel reaches the large pool of homeowners who haven't started searching yet; the setup decides lead quality.",
       },
       {
         question: "Aren't Facebook leads low quality?",
@@ -48,7 +48,7 @@ export const FULL_FAQ_GROUPS = [
       {
         question: "How long does it take to see results?",
         answer:
-          "Expect a ramp over a few weeks, not an overnight flood. The system feeds Meta real booked-visit data so it learns who's worth finding  -  and it gets cheaper over time.",
+          "Expect a ramp over a few weeks, not an overnight flood. The system feeds Meta real booked-visit data so it learns who's worth finding – and it gets cheaper over time.",
       },
       {
         question: "How do you measure success?",
@@ -68,7 +68,7 @@ export const FULL_FAQ_GROUPS = [
       {
         question: "Is ad spend included in your fee?",
         answer:
-          "No. Your ad spend goes straight to Meta from your own account  -  no markup, fully transparent.",
+          "No. Your ad spend goes straight to Meta from your own account – no markup, fully transparent.",
       },
       {
         question: "Do I own my ad account and data?",
@@ -83,7 +83,7 @@ export const FULL_FAQ_GROUPS = [
       {
         question: "My last agency burned me. Why are you different?",
         answer:
-          "You own everything, we work one business per area, and we're judged on booked visits  -  not activity. We'd rather earn next month than trap you in this one.",
+          "You own everything, we work one business per area, and we're judged on booked visits – not activity. We'd rather earn next month than trap you in this one.",
       },
       {
         question: "What if my area is already taken?",
@@ -93,7 +93,7 @@ export const FULL_FAQ_GROUPS = [
       {
         question: "Do you guarantee results?",
         answer:
-          "Yes, within reason and in writing  -  an agreed number of booked visits in a set time, or we keep working free until you get there, as long as you meet your side.",
+          "Yes, within reason and in writing – an agreed number of booked visits in a set time, or we keep working free until you get there, as long as you meet your side.",
       },
     ],
   },
@@ -103,7 +103,7 @@ export const SOLAR_LANDING_FAQ = [
   {
     question: "Aren't Facebook leads junk?",
     answer:
-      "Only when ads chase cheap form fills. We optimise for booked site visits and follow up in minutes  -  that's the difference between junk and real.",
+      "Only when ads chase cheap form fills. We optimise for booked site visits and follow up in minutes – that's the difference between junk and real.",
   },
   {
     question: "Do I own my ad account and data?",

@@ -1,46 +1,26 @@
 import Link from "next/link";
+import { ArrowIcon } from "./Icons";
 import { cn } from "@/lib/utils";
-
-type SectionMoreLinkProps = {
-  href: string;
-  label?: string;
-  className?: string;
-  variant?: "light" | "dark";
-};
-
-function stripArrow(label: string) {
-  return label.replace(/\s*→\s*$/, "").trim();
-}
-
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden>
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 export function SectionMoreLink({
   href,
-  label = "Read full page →",
-  className,
-  variant = "light",
-}: SectionMoreLinkProps) {
-  const text = stripArrow(label);
-
+  label,
+  className = "mt-8",
+}: {
+  href: string;
+  label: string;
+  className?: string;
+}) {
   return (
     <Link
       href={href}
       className={cn(
-        "mt-8",
-        variant === "dark" ? "link-more-3d-dark" : "link-more-3d",
+        "group inline-flex items-center gap-2 py-1 font-semibold text-accent transition-colors hover:text-accent-deep [.section-dark_&]:text-white [.section-dark_&]:hover:text-accent-light",
         className,
       )}
     >
-      <span className="link-more-3d-icon">
-        <ArrowIcon />
-      </span>
-      {text}
+      {label}
+      <ArrowIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
     </Link>
   );
 }

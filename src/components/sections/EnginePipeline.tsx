@@ -1,30 +1,27 @@
-"use client";
+import { RevealStagger, RevealItem } from "@/components/ui/Reveal";
 
-import { Reveal } from "@/components/ui/Reveal";
-
-const stages = [
-  { num: "01", title: "Reach", desc: "Reach the right homeowners and businesses  -  before they start searching." },
-  { num: "02", title: "Filter", desc: "Remove time-wasters before they ever reach your team." },
-  { num: "03", title: "Optimize", desc: "Train Meta to find people who actually book site visits." },
-  { num: "04", title: "Respond Fast", desc: "Fast follow-up turns interest into booked visits." },
+const defaultStages = [
+  { title: "Reach", description: "Reach the right buyers in your market before they start searching." },
+  { title: "Filter", description: "Remove time-wasters before they ever reach your team." },
+  { title: "Optimize", description: "Train Meta to find people who actually book or buy." },
+  { title: "Respond fast", description: "Fast follow-up turns interest into booked customers." },
 ];
 
-export function EnginePipeline() {
+/** Place inside a `.section-dark` section. */
+export function EnginePipeline({ stages = defaultStages }: { stages?: { title: string; description: string }[] }) {
   return (
-    <div className="pipeline-wrap grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <RevealStagger className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       {stages.map((stage, i) => (
-        <Reveal key={stage.num} delay={i * 0.08}>
-          <div className="pipeline-stage-3d group p-5 sm:p-7">
-            <div className="pipeline-num-3d mb-4">{stage.num}</div>
-            <h3 className="relative z-[1] mb-2 text-lg font-extrabold text-white">
-              {stage.title}
+        <RevealItem key={stage.title}>
+          <div className="relative border-t border-white/30 pt-7">
+            <span className="absolute -top-1.5 left-0.5 h-3 w-6 -skew-x-[24deg] bg-accent-light" aria-hidden />
+            <h3 className="text-2xl font-bold">
+              <span className="text-accent-light">{i + 1}.</span> {stage.title}
             </h3>
-            <p className="relative z-[1] text-sm leading-relaxed text-white/75">
-              {stage.desc}
-            </p>
+            <p className="mt-3 leading-relaxed">{stage.description}</p>
           </div>
-        </Reveal>
+        </RevealItem>
       ))}
-    </div>
+    </RevealStagger>
   );
 }

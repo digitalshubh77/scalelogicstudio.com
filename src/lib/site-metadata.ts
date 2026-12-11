@@ -19,8 +19,8 @@ function pageMeta(title: string, description: string): Metadata {
 
 export const siteMetadata = {
   home: pageMeta(
-    "Scale Logic Studio — Meta Ads for Solar Businesses That Book Site Visits",
-    "We turn Meta ads into booked solar site visits — not junk form fills. For dealers, EPC, installers & C&I. One business per area. You own everything.",
+    "Scale Logic Studio — Meta Ads That Bring Bookings, Orders & Visits",
+    "Meta ads for solar, real estate, e-commerce, travel, education and healthcare businesses. Real bookings and orders, not junk leads. You own everything.",
   ),
   howItWorks: pageMeta(
     "How It Works — The Site-Survey Engine™ | Scale Logic Studio",

@@ -19,10 +19,10 @@ export default function TermsPage() {
       subtitle="The terms that govern your use of this website and our Meta advertising services for solar businesses."
       meta={meta}
     >
-      <div className="space-y-8">
+      <div className="space-y-10">
         <LegalSection id="about-terms" title="1. About these terms">
           <p>
-            These Terms govern your use of this website and any services provided by {BRAND_NAME} (Proprietor: Shubham
+            These Terms govern your use of this website and any services provided by {BRAND_NAME}{" "}(Proprietor: Shubham
             Patil). By using the site or our services, you agree to these Terms.
           </p>
         </LegalSection>
@@ -38,7 +38,7 @@ export default function TermsPage() {
 
         <LegalSection id="ip" title="3. Intellectual property">
           <p>
-            All content and the &quot;Site-Survey Engine™&quot; name and framework are the property of {BRAND_NAME} and
+            All content and the &quot;Site-Survey Engine™&quot; name and framework are the property of {BRAND_NAME}{" "}and
             may not be reproduced without written consent.
           </p>
         </LegalSection>
@@ -46,7 +46,7 @@ export default function TermsPage() {
         <LegalSection id="fees" title="4. Fees, ad spend &amp; payments">
           <p>
             Service fees are as agreed in your proposal.{" "}
-            <strong>Advertising spend is separate and paid by you directly to Meta from your own account.</strong> We do
+            <strong>Advertising spend is separate and paid by you directly to Meta from your own account.</strong>{" "}We do
             not hold or mark up your ad spend.
           </p>
         </LegalSection>

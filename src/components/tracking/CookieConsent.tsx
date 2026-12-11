@@ -17,11 +17,10 @@ export function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-20 left-1/2 z-[75] w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 md:bottom-4">
-      <div className="rounded-xl border border-line/80 bg-white p-4 shadow-[0_12px_40px_rgba(11,21,36,0.15)]">
-        <p className="text-sm leading-relaxed text-muted">
+    <div className="fixed inset-x-4 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-[75] rounded-xl border border-line bg-white p-5 shadow-[var(--shadow-panel)] md:inset-x-auto md:bottom-6 md:left-6 md:max-w-sm">
+        <p className="text-[15px] leading-relaxed text-text">
           We use cookies and the Meta Pixel to measure site visits and ad performance. See our{" "}
-          <Link href="/privacy" className="font-semibold text-accent-deep hover:text-accent">
+          <Link href="/privacy" className="font-semibold text-accent underline underline-offset-2 hover:text-accent-deep">
             Privacy Policy
           </Link>
           .
@@ -32,11 +31,10 @@ export function CookieConsent() {
             localStorage.setItem(STORAGE_KEY, "accepted");
             setVisible(false);
           }}
-          className="mt-3 w-full rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink/90"
+          className="mt-4 min-h-11 rounded-lg bg-ink px-6 font-semibold text-white transition-colors hover:bg-ink-2"
         >
           Accept
         </button>
-      </div>
     </div>
   );
 }
